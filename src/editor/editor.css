@@ -34,7 +34,15 @@ button:disabled { opacity: .45; cursor: default }
 #entity-list button[aria-pressed=true] { background: #115550; box-shadow: inset 3px 0 #58dec6 }
 #editor-panel .vector label { gap: 3px; margin: 0 }
 .vector input::-webkit-inner-spin-button { appearance: none }
-#inspector, #ai-panel { border-top: 1px solid #354860; margin-top: 14px }
+#inspector, #diff-panel, #ai-panel { border-top: 1px solid #354860; margin-top: 14px }
+#editor-status { color: #86e6d6; font-size: 12px; margin: 4px 0 8px; overflow-wrap: anywhere }
+#editor-status:empty { display: none }
+#diff-panel p { color: #93aec8; margin: 0 0 8px; line-height: 1.5 }
+#diff-result {
+  max-height: 30vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0;
+  padding: 10px; border: 1px solid #354860; border-radius: 6px; background: #091524; color: #e3edf9;
+  font: 12px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
 #ai-panel textarea { width: 100%; box-sizing: border-box; resize: vertical; font: inherit }
 #ai-panel .tools button { flex: auto }
 #ai-panel > button { width: 100%; margin: 5px 0 }

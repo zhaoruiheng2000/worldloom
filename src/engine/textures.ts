@@ -1,11 +1,9 @@
-import { resolveAssetUrl } from '../assets/url'
-
 type Entry = 'loading' | 'failed' | { group: GPUBindGroup }
 
 // Texture bind-group cache. Before a texture is ready (or when it fails) the
 // caller receives the shared white 1x1 group, so geometry and pipelines never
 // have to be rebuilt. Once decoding finishes, the next frame picks it up.
-export function textureStore(device: GPUDevice, layout: GPUBindGroupLayout, base: () => string) {
+export function textureStore(device: GPUDevice, layout: GPUBindGroupLayout, resolve: (ref: string) => string) {
   const sampler = device.createSampler({
     addressModeU: 'repeat', addressModeV: 'repeat',
     magFilter: 'linear', minFilter: 'linear',
@@ -55,7 +53,7 @@ export function textureStore(device: GPUDevice, layout: GPUBindGroupLayout, base
   return {
     group(ref?: string): GPUBindGroup {
       if (!ref) return whiteGroup
-      const url = resolveAssetUrl(ref, base())
+      const url = resolve(ref)
       const entry = cache.get(url)
       if (!entry) {
         cache.set(url, 'loading')

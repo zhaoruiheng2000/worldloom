@@ -1,4 +1,5 @@
 import { init } from './gpu'
+import { resolveAssetUrl } from '../assets/url'
 import { vertices, stride, linear } from './mesh'
 import { normalize, perspective, lookAt, mul, ortho } from './math'
 import { drawRuns, vertexRanges, type DrawRun, type VertexRange } from './runs'
@@ -9,7 +10,8 @@ import code from './shaders/world.wgsl?raw'
 
 const SHADOW_SIZE = 2048
 
-export async function renderer(canvas:HTMLCanvasElement) {
+export async function renderer(canvas: HTMLCanvasElement,
+  resolve: (ref: string) => string = ref => resolveAssetUrl(ref, document.baseURI)) {
   const {device,context,format} = await init(canvas)
   const module = device.createShaderModule({code})
   const vertexBufferLayout = () => ({
@@ -88,7 +90,7 @@ export async function renderer(canvas:HTMLCanvasElement) {
     shadowPassGroup = device.createBindGroup({ layout: shadowPipeline.getBindGroupLayout(0),
       entries: [{ binding: 0, resource: { buffer: uniform } }] })
   }
-  const textures = textureStore(device, pipeline.getBindGroupLayout(1), () => document.baseURI)
+  const textures = textureStore(device, pipeline.getBindGroupLayout(1), resolve)
 
   let buffer: GPUBuffer | undefined
   let depth: GPUTexture | undefined

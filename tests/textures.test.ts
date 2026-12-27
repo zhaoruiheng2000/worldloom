@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { textureStore } from '../src/engine/textures'
+import { resolveAssetUrl } from '../src/assets/url'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -34,7 +35,7 @@ test('texture store uses white until loaded, caches by resolved URL and reuses t
   vi.stubGlobal('fetch', fetchMock)
   vi.stubGlobal('createImageBitmap', vi.fn(async () => bitmap))
   const store = textureStore(f.device, {} as GPUBindGroupLayout,
-    () => 'https://example.test/worldloom/index.html')
+    ref => resolveAssetUrl(ref, 'https://example.test/worldloom/index.html'))
   const white = store.group()
   expect(store.group('assets/stone.png')).toBe(white)
   expect(fetchMock).toHaveBeenCalledTimes(1)
@@ -61,7 +62,8 @@ test('a failed texture falls back to white, logs once and is not fetched again',
   const bitmap = vi.fn()
   vi.stubGlobal('fetch', fetchMock)
   vi.stubGlobal('createImageBitmap', bitmap)
-  const store = textureStore(f.device, {} as GPUBindGroupLayout, () => 'http://localhost:5173/')
+  const store = textureStore(f.device, {} as GPUBindGroupLayout,
+    ref => resolveAssetUrl(ref, 'http://localhost:5173/'))
   const white = store.group()
   expect(store.group('assets/missing.png')).toBe(white)
   await vi.waitFor(() => expect(error).toHaveBeenCalledTimes(1))

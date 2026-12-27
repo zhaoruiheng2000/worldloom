@@ -29,3 +29,6 @@
 - **feat(m4)** 本地纹理资产管线：`material.texture` 可选安全路径、原创 `assets/stone.png` / `assets/mosaic.png` 与生成脚本、纹理缓存/白色回退、按纹理合并 draw run；WebGPU 方向光阴影（2048² depth32float、3×3 PCF、世界变化时重算）与轻量 Blinn-Phong 高光；编辑器「纹理」输入、AI 提示词/协议/预览同步、默认世界 19 个实体用上纹理；新增 32 项测试（共 155 项）；HUD 标题 M4。
 - **docs(m4)：** 写入 `docs/SPEC-m4.md` 与 ADR 0003（本地纹理资产与可选 `material.texture`），同步世界契约、AI 协议、README 与路线图。
 - **review(m4)：** 实现完成、自测通过（typecheck / 155 项测试 / build / Edge 实测纹理、阴影、编辑器/AI/游玩回归与 preview）；记录见 `docs/reviews/M4-review-2026-12-27.md`（含实测截图）；待制作人验收。
+- **docs(m5)：** 写入 `docs/SPEC-m5.md` 与 ADR 0004（stored-ZIP `.worldpack` 传输容器、语义版本对比、静态子路径发布）；世界契约不变。
+- **feat(m5)** 世界包与版本对比：零依赖 stored-ZIP 读写、manifest + SHA-256、自包含引用纹理、确定性导出、严格导入校验与错误路径；浏览器资产登记/对象 URL 覆盖与清理；编辑器新增「导出世界包」「导入 `.worldpack`」；版本对比（旧文件/世界包/磁盘版本，只读语义 diff 与过期提示）；新增 `src/package/`、`src/diff/`、`src/app/assets.ts` 与 18 项测试（共 173 项）；HUD 标题 M5。
+- **review(m5)：** 实现完成、自测通过（typecheck / 173 项测试 / build / Edge 实测导出、导入、包内纹理覆盖、重导出、损坏包拒绝、缺纹理拒绝、版本对比与过期、AI 整份替换清理覆盖、游玩回归、preview 与 `/worldloom/` 子路径部署）；记录见 `docs/reviews/M5-review-2026-12-27.md`；待制作人验收。

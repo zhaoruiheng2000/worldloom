@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Worldloom · M4</title>
+<title>Worldloom · M5</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/src/app/hud.css">
 <link rel="stylesheet" href="/src/editor/editor.css">
@@ -12,7 +12,7 @@
 <canvas id="world"></canvas>
 <main id="hud-root">
   <header><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="#ffce88" stroke-width="2"><path d="M16 2 30 10 16 18 2 10Z M2 17 16 25 30 17 M2 24 16 32 30 24 M16 2V18"/></svg>
-  <div>Worldloom · M4<strong id="world-name"></strong></div></header>
+  <div>Worldloom · M5<strong id="world-name"></strong></div></header>
   <aside id="status-message">正在载入世界…</aside>
   <section id="error-panel" hidden><b>世界加载失败</b><pre></pre><button>重新加载</button></section>
   <footer><span id="lock">点击画面开始</span>
@@ -34,8 +34,10 @@
     <button id="btn-undo">撤销</button><button id="btn-redo">重做</button>
     <button id="btn-export" title="导出 .world.json">导出</button>
     <button id="btn-import">导入</button>
-    <input hidden type="file" id="file-import" accept=".json,.world.json">
+    <input hidden type="file" id="file-import" accept=".json,.world.json,.worldpack,.zip">
   </div>
+  <div class="tools"><button id="btn-export-pack" title="导出包含世界与引用纹理的 .worldpack">导出世界包</button></div>
+  <div id="editor-status" role="status"></div>
   <pre role="alert" id="editor-errors" hidden></pre>
   <label>世界名<input id="meta-name" data-field="meta.name"></label>
   <h3>实体 <span id="entity-count"></span></h3>
@@ -56,6 +58,16 @@
     <label>纹理<input data-field="texture" list="texture-list" placeholder="assets/stone.png" autocomplete="off" spellcheck="false"></label>
     <datalist id="texture-list"><option value="assets/stone.png"></option><option value="assets/mosaic.png"></option></datalist>
     <button id="btn-delete">删除实体</button>
+  </div>
+  <div id="diff-panel">
+    <h3>版本对比</h3>
+    <p>选择旧版本（.world.json 或 .worldpack）或读取磁盘版本，与当前世界做语义对比；不会修改当前世界。</p>
+    <div class="tools">
+      <button id="btn-diff-file">选择旧版本对比</button>
+      <button id="btn-diff-disk">与磁盘版本对比</button>
+      <input hidden type="file" id="diff-file" accept=".json,.world.json,.worldpack,.zip">
+    </div>
+    <pre id="diff-result" hidden aria-live="polite"></pre>
   </div>
   <div id="ai-panel">
     <h3>AI 协作</h3>

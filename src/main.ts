@@ -2,6 +2,7 @@ import { renderer } from './engine/renderer'
 import { Camera } from './engine/camera'
 import { input } from './app/input'
 import { loader } from './app/hot-reload'
+import { createAssetRegistry } from './app/assets'
 import { ready, report, retry, status } from './app/hud'
 import { createWorldStore, type WorldStore } from './edit'
 import { parseWorld } from './world/load'
@@ -16,7 +17,8 @@ import { nearestInteraction } from './play/interact'
 
 async function start() {
   const canvas = document.querySelector('canvas')!
-  const gpu = await renderer(canvas)
+  const assets = createAssetRegistry(() => document.baseURI)
+  const gpu = await renderer(canvas, assets.resolve)
   let store: WorldStore | undefined
   let camera: Camera | undefined
   let editor: ReturnType<typeof panel> | undefined
@@ -110,7 +112,7 @@ async function start() {
       toggle.textContent = '完成编辑'
       element('editor-head').append(toggle)
       playBtn.hidden = true
-      editor ??= panel(store, () => camera!.view, resetCamera, () => selected, select)
+      editor ??= panel(store, () => camera!.view, resetCamera, () => selected, select, assets)
       editor.refresh()
     } else {
       mode = 'fly'
@@ -145,6 +147,7 @@ async function start() {
     if (!store || pending === undefined) return
     const result = store.load(pending)
     if (!result.ok) return onError(result.errors)
+    assets.clear()
     pending = undefined
     notice.hidden = true
     select()
@@ -158,6 +161,7 @@ async function start() {
       }
       const result = store.load(text)
       if (!result.ok) onError(result.errors)
+      else assets.clear()
       return
     }
     const result = parseWorld(text)
