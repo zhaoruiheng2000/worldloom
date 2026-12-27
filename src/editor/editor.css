@@ -20,7 +20,7 @@ body > #btn-edit-mode { position: fixed; right: 24px; top: 24px }
 #editor-panel button:hover { filter: brightness(1.25) }
 button:disabled { opacity: .45; cursor: default }
 .tools button, #editor-panel input, #editor-panel select, .vector label { flex: 1; min-width: 0 }
-#editor-panel input, #editor-panel select {
+#editor-panel input, #editor-panel select, #ai-panel textarea {
   border: 1px solid #354860; border-radius: 5px; background: #091524; padding: 6px; color: white;
 }
 #editor-panel :focus-visible { outline: 2px solid #58dec6 }
@@ -34,9 +34,16 @@ button:disabled { opacity: .45; cursor: default }
 #entity-list button[aria-pressed=true] { background: #115550; box-shadow: inset 3px 0 #58dec6 }
 #editor-panel .vector label { gap: 3px; margin: 0 }
 .vector input::-webkit-inner-spin-button { appearance: none }
-#inspector { border-top: 1px solid #354860; margin-top: 14px }
+#inspector, #ai-panel { border-top: 1px solid #354860; margin-top: 14px }
+#ai-panel textarea { width: 100%; box-sizing: border-box; resize: vertical; font: inherit }
+#ai-panel .tools button { flex: auto }
+#ai-panel > button { width: 100%; margin: 5px 0 }
+#ai-panel #btn-ai-apply:enabled { background: #115550; color: white }
+#ai-panel [role=status] { color: #86e6d6 }
+#ai-preview, #ai-errors { max-height: 30vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere }
+#ai-preview b { display: block; color: #ffda9f }
 #inspector #btn-delete { color: #ffb6a6; width: 100%; background: #482934 }
-#editor-errors, #hot-reload-notice {
+#editor-errors, #ai-errors, #hot-reload-notice {
   border: 1px solid #e89b78; background: #39252a; color: #ffd6c4; padding: 10px; border-radius: 8px;
 }
 #editor-errors { position: sticky; top: 58px; max-height: 16vh; overflow: auto; z-index: 1 }

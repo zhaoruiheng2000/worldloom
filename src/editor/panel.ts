@@ -1,3 +1,4 @@
+import { aiPanel } from '../ai/panel'
 import type { Material, WorldCommand, WorldStore } from '../edit'
 import type { Entity, Vec, World, WorldError } from '../world/types'
 import { placement } from './pick'
@@ -132,6 +133,11 @@ export function panel(store: WorldStore, view: () => World['camera'], reset: () 
     refresh()
   }
   element('btn-import').onclick = () => file.click()
+  function afterLoad() {
+    select()
+    reset()
+  }
+  aiPanel(store, afterLoad)
   file.onchange = async () => {
     const source = file.files?.[0]
     file.value = ''
@@ -139,8 +145,7 @@ export function panel(store: WorldStore, view: () => World['camera'], reset: () 
     try {
       const result = store.load(await source.text())
       if (!result.ok) return showErrors(result.errors)
-      select()
-      reset()
+      afterLoad()
     } catch {
       showErrors([{ code: 'PARSE_ERROR', path: '$', message: '无法读取导入文件' }])
     }
