@@ -1,11 +1,13 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 19:04（Asia/Shanghai）· 更新人：DeepSeek
+> 最后更新：2026-12-27 20:20（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
+- **M5「分发 / 协作」** — 规格：`docs/SPEC-m5.md`
+  - 状态：**进行中（DeepSeek 直接实现，不动用 GPT / Codex 额度）**：M5a 自包含世界包 `.worldpack`（ZIP store、manifest + SHA-256、world.json + 引用纹理、浏览器导出/导入与资源覆盖）+ M5b 语义版本对比（纯 world diff + 编辑器 UI）+ 发布/子路径验证
 - **M4「资产 / 表现层」** — 规格：`docs/SPEC-m4.md`
-  - 状态：**实现完成、自测通过，待制作人验收**（DeepSeek 直接实现，未动用 GPT / Codex 额度）；记录见 `docs/reviews/M4-review-2026-12-27.md`，实现提交 `0aa486c`
+  - 状态：**已通过制作人验收（2026-12-27）**（DeepSeek 直接实现，未动用 GPT / Codex 额度）；记录见 `docs/reviews/M4-review-2026-12-27.md`，实现提交 `0aa486c`
   - 内容：M4a 纹理资产管线（可选 `material.texture`、原创 stone/mosaic 与生成脚本、缓存/白色回退、draw run、编辑器/AI 同步）+ M4b 方向光阴影（2048² 深度图、3×3 PCF、世界变化重算）与轻量 Blinn-Phong 高光
 - **M3「行为 / 可玩层」** — 规格：`docs/SPEC-m3.md`
   - 状态：**已通过制作人验收（2026-12-27）**（DeepSeek 直接实现，未动用 GPT / Codex 额度）；记录见 `docs/reviews/M3-review-2026-12-27.md`，实现提交 `f718c5d`
@@ -49,14 +51,15 @@
 - [x] M3 制作人验收通过（2026-12-27）
 - [x] M4 实现（DeepSeek 直接实现，零 GPT 额度，`0aa486c`）：`material.texture` 安全路径校验、`scripts/generate-textures.mjs` 与原创纹理、`src/engine/{textures,runs,bounds}.ts`、阴影/高光渲染、编辑器「纹理」输入、AI 提示词/协议/预览同步、默认世界 19 个实体用上纹理、ADR 0003 与文档更新
 - [x] M4 自测通过（typecheck / 155 项测试 / build / Edge 实测纹理与阴影、热重载切换太阳方向、缺纹理回退、非法路径拒绝、编辑器改/清纹理与撤销、AI 纹理指令预览/应用/撤销、游玩模式按 E 点亮金心、生产 preview；发现旧 dev 服务器需重启才能服务新增资源目录）
+- [x] M4 制作人验收通过（2026-12-27）
 
-## 待制作人验收
+## 进行中
 
-- **M4**：请制作人按 `docs/SPEC-m4.md` Part B B3 清单验收（页面在 `http://localhost:5173/`，已刷新为干净初始世界）：看石纹立柱/台阶与镶嵌地面 → 编辑模式选中立柱改「纹理」/撤销 → 让 AI 用 `entity.setMaterial` 带 texture 修改 → 游玩到塔顶按 E 点亮金心。
+- **M5**（DeepSeek 直接实现，零 GPT 额度）：`docs/SPEC-m5.md` Part A 世界包 + Part B 版本对比 + Part C 发布/验证/文档；随后自测、Edge 实测与提交。
 
 ## 下一步（建议）
 
-1. 制作人验收 M4；通过后由制作人决定公网部署（GitHub 仓库 / Pages）或按路线进入 M5。
+1. M5 完成后由 DeepSeek 自测并交制作人验收；通过后由制作人决定公网部署（GitHub 仓库 / Pages）或后续方向。
 2. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验；提示词数值精度精简、AI 面板错误联动；编辑器中 interaction 的可视化编辑（目前用 JSON / AI 指令）；`AGENTS.md` 中旧的 M0 文案待文件解锁后更新；纹理 mipmap、阴影级联/动态物体留待后续表现迭代。
 4. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
 
