@@ -126,7 +126,7 @@ export function panel(store: WorldStore, view: () => World['camera'], reset: () 
     link.download = (safe || 'world') + '.world.json'
     link.href = URL.createObjectURL(new Blob([store.serialize()], { type: 'application/json' }))
     link.click()
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+    // 下载确认可能一直挂起，保留 URL 到浏览器卸载文档时自动释放。
     store.markSaved()
     showErrors([])
     refresh()

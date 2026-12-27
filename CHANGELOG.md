@@ -4,6 +4,8 @@
 
 ## 2026-12-27
 
+- M1b P1 修复导出时 Blob URL 过早失效导致 Edge 延迟确认后下载无法完成的问题。
+
 - **M1b** 在主应用接入编辑模式、拾取高亮、属性与增删、撤销重做、导入导出和磁盘冲突保护，新增 11 项测试。
 
 - **docs：** 建立 AI 协作地基（`AGENTS.md`、`docs/WORKFLOW.md`、`docs/STATUS.md`）与 M0 规格（`docs/SPEC-v0.0.1.md`、`docs/world-schema-v0.md`）。
