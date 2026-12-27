@@ -25,11 +25,21 @@ export type Outcome =
   | { ok: true; revision: number }
   | { ok: false; errors: WorldError[]; revision: number }
 
+export type BatchOutcome =
+  | { ok: true; revision: number; applied: number }
+  | { ok: false; errors: WorldError[]; failedIndex: number; revision: number }
+
+export type BatchPreview =
+  | { ok: true; world: Readonly<World>; applied: number }
+  | { ok: false; errors: WorldError[]; failedIndex: number }
+
 export interface WorldStore {
   getSnapshot(): Readonly<World>
   getRevision(): number
   subscribe(listener: (world: Readonly<World>, revision: number) => void): () => void
   dispatch(command: WorldCommand): Outcome
+  dispatchBatch(commands: WorldCommand[]): BatchOutcome
+  previewBatch(commands: WorldCommand[]): BatchPreview
   undo(): boolean
   redo(): boolean
   canUndo(): boolean

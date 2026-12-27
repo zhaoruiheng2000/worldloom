@@ -1,8 +1,8 @@
 import { parseWorld } from '../world/load'
 import type { World, Result } from '../world/types'
 import { apply } from './commands'
-import type { WorldStore, Outcome } from './types'
-export type { Material, EntityInit, WorldCommand, Outcome, WorldStore } from './types'
+import type { WorldStore, WorldCommand, BatchPreview } from './types'
+export type { Material, EntityInit, WorldCommand, Outcome, WorldStore, BatchOutcome, BatchPreview } from './types'
 
 function freeze<T extends object>(value: T): T {
   for (const child of Object.values(value)) {
@@ -20,19 +20,17 @@ export function createWorldStore(initial: World): WorldStore {
   const serialize = () => JSON.stringify(current, null, 2) + '\n'
   let saved = serialize()
 
-  function publish(): Outcome {
+  function publish() {
     const snapshot = current
     const version = ++revision
     for (const listener of [...listeners]) {
       try { listener(snapshot, version) }
       catch (error) { console.error('世界订阅回调失败', error) }
     }
-    return { ok: true, revision: version }
+    return { ok: true as const, revision: version }
   }
 
-  function commit(result: Result, reset: boolean): Outcome {
-    if (!result.ok) return { ...result, revision }
-    const next = freeze(result.world)
+  function commit(next: World, reset: boolean) {
     if (reset) undo.length = 0
     else {
       undo.push(current)
@@ -42,6 +40,31 @@ export function createWorldStore(initial: World): WorldStore {
     current = next
     if (reset) saved = serialize()
     return publish()
+  }
+
+  function finish(result: Result, reset: boolean) {
+    return result.ok ? commit(freeze(result.world), reset) : { ...result, revision }
+  }
+
+  function previewBatch(commands: WorldCommand[]): BatchPreview {
+    let failedIndex = -1
+    let candidate = current
+    try {
+      if (!Array.isArray(commands) || !commands.length || commands.length > 200)
+        return { ok: false, failedIndex, errors: [
+          { code: 'SEMANTIC_ERROR', path: '$', message: '命令必须是含 1 至 200 项的数组' },
+        ] }
+      for (failedIndex = 0; failedIndex < commands.length; failedIndex++) {
+        const result = apply(candidate, commands[failedIndex])
+        if (!result.ok) return { ...result, failedIndex }
+        candidate = result.world
+      }
+      return { ok: true, world: freeze(candidate), applied: commands.length }
+    } catch {
+      return { ok: false, failedIndex, errors: [
+        { code: 'SEMANTIC_ERROR', path: '$', message: '无法读取命令数据' },
+      ] }
+    }
   }
 
   function restore(from: World[], to: World[]) {
@@ -60,8 +83,14 @@ export function createWorldStore(initial: World): WorldStore {
       listeners.add(listener)
       return () => { listeners.delete(listener) }
     },
-    dispatch: command => commit(apply(current, command), false),
-    load: text => commit(parseWorld(text), true),
+    dispatch: command => finish(apply(current, command), false),
+    previewBatch,
+    dispatchBatch(commands) {
+      const result = previewBatch(commands)
+      if (!result.ok) return { ...result, revision }
+      return { ...commit(result.world, false), applied: result.applied }
+    },
+    load: text => finish(parseWorld(text), true),
     undo: () => restore(undo, redo),
     redo: () => restore(redo, undo),
     canUndo: () => undo.length > 0,
