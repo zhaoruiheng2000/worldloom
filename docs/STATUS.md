@@ -1,11 +1,14 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 17:07（Asia/Shanghai）· 更新人：DeepSeek
+> 最后更新：2026-12-27 19:04（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
+- **M4「资产 / 表现层」** — 规格：`docs/SPEC-m4.md`
+  - 状态：**实现完成、自测通过，待制作人验收**（DeepSeek 直接实现，未动用 GPT / Codex 额度）；记录见 `docs/reviews/M4-review-2026-12-27.md`，实现提交 `0aa486c`
+  - 内容：M4a 纹理资产管线（可选 `material.texture`、原创 stone/mosaic 与生成脚本、缓存/白色回退、draw run、编辑器/AI 同步）+ M4b 方向光阴影（2048² 深度图、3×3 PCF、世界变化重算）与轻量 Blinn-Phong 高光
 - **M3「行为 / 可玩层」** — 规格：`docs/SPEC-m3.md`
-  - 状态：**实现完成、自测通过，待制作人验收**（DeepSeek 直接实现，未动用 GPT / Codex 额度）；记录见 `docs/reviews/M3-review-2026-12-27.md`，实现提交 `f718c5d`
+  - 状态：**已通过制作人验收（2026-12-27）**（DeepSeek 直接实现，未动用 GPT / Codex 额度）；记录见 `docs/reviews/M3-review-2026-12-27.md`，实现提交 `f718c5d`
   - 内容：M3a 游玩模式（步行/重力/AABB 碰撞/跳跃/台阶/坠落重生/出生点寻地）+ M3b 可交互对象（可选 `interaction` 字段、`entity.setInteraction` 命令、AI 协议/提示词同步、按 E 经 WorldStore 点亮金心）
 - **M2「AI 生成层」** — 规格：`docs/SPEC-m2.md`
   - 状态：**已通过制作人验收（2026-12-27）**；评审见 `docs/reviews/M2a-review-2026-12-27.md`、`docs/reviews/M2b-review-2026-12-27.md`
@@ -43,16 +46,19 @@
 - [x] M2 制作人验收通过（2026-12-27）
 - [x] M3 实现（DeepSeek 直接实现，零 GPT 额度，`f718c5d`）：`src/play/` 纯逻辑、游玩模式 UI/输入、`interaction` 字段与命令、AI 同步、默认世界心形交互、文档更新
 - [x] M3 自测通过（typecheck / 123 项测试 / build / Edge 实测步行上台阶 + 按 E 点亮金心 + 编辑器撤销 + 跳跃落地像素复原 / preview；发现并修复出生点在平台外导致坠落循环的问题）
+- [x] M3 制作人验收通过（2026-12-27）
+- [x] M4 实现（DeepSeek 直接实现，零 GPT 额度，`0aa486c`）：`material.texture` 安全路径校验、`scripts/generate-textures.mjs` 与原创纹理、`src/engine/{textures,runs,bounds}.ts`、阴影/高光渲染、编辑器「纹理」输入、AI 提示词/协议/预览同步、默认世界 19 个实体用上纹理、ADR 0003 与文档更新
+- [x] M4 自测通过（typecheck / 155 项测试 / build / Edge 实测纹理与阴影、热重载切换太阳方向、缺纹理回退、非法路径拒绝、编辑器改/清纹理与撤销、AI 纹理指令预览/应用/撤销、游玩模式按 E 点亮金心、生产 preview；发现旧 dev 服务器需重启才能服务新增资源目录）
 
 ## 待制作人验收
 
-- **M3**：请制作人按 `docs/SPEC-m3.md` Part C 清单验收（页面在 `http://localhost:5173/`）：开始游玩 → 走到塔顶按 E 点亮金心 → 结束游玩 → 编辑器撤销；可另试撞柱、跳跃、走下平台看重生。
+- **M4**：请制作人按 `docs/SPEC-m4.md` Part B B3 清单验收（页面在 `http://localhost:5173/`，已刷新为干净初始世界）：看石纹立柱/台阶与镶嵌地面 → 编辑模式选中立柱改「纹理」/撤销 → 让 AI 用 `entity.setMaterial` 带 texture 修改 → 游玩到塔顶按 E 点亮金心。
 
 ## 下一步（建议）
 
-1. 制作人验收 M3；通过后由制作人决定公网部署（GitHub 仓库 / Pages）或按路线进入 M4「资产 / 表现层」。
-2. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验；提示词数值精度精简、AI 面板错误联动；编辑器中 interaction 的可视化编辑（目前用 JSON / AI 指令）；`AGENTS.md` 中旧的 M0 文案待文件解锁后更新。
-3. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
+1. 制作人验收 M4；通过后由制作人决定公网部署（GitHub 仓库 / Pages）或按路线进入 M5。
+2. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验；提示词数值精度精简、AI 面板错误联动；编辑器中 interaction 的可视化编辑（目前用 JSON / AI 指令）；`AGENTS.md` 中旧的 M0 文案待文件解锁后更新；纹理 mipmap、阴影级联/动态物体留待后续表现迭代。
+4. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
 
 ## 阻塞与风险
 
@@ -205,3 +211,16 @@
 - 未实测项：真实鼠标环顾手感、帧率、无 WebGPU 降级、控制台日志（历史遗留）；浏览器中未逐一手动撞墙/坠落重生/R 重生（由单测覆盖，台阶与 E 交互已实测）。
 - 已知限制：碰撞为世界 AABB 近似，不支持斜面/移动平台；interaction 暂无编辑器属性表单（JSON 或 AI 指令可编辑）；交互结果写入世界并产生撤销步，不自动存盘。
 - Next suggested task: 制作人按 `docs/SPEC-m3.md` Part C 验收 → 通过后决定公开部署或 M4「资产 / 表现层」。
+
+## 实现与自测记录 — DeepSeek（DSH）— 2026-12-27 19:03
+- 结论：**M4 实现完成、自测通过，待制作人验收**（未调用 Codex，零 GPT/Plus 额度）。完整记录见 `docs/reviews/M4-review-2026-12-27.md`。
+- 提交：`0aa486c`（代码 + 世界资源 + 脚本 + 测试 + 契约/协议/README/CHANGELOG/ADR 0003）；规格 `docs/SPEC-m4.md`。
+- 重跑：`typecheck` 通过；`test` **155/155**（M3 原有 123 项全部保留 + assets 28 + textures 2 + math 2）；`build` 通过；`dependencies` 仍为空；package / lock / vite 配置未改；生产 `preview` 显示同样的纹理与阴影。
+- 资源：`node scripts/generate-textures.mjs` 两次输出字节一致；生成 `worlds/assets/stone.png`（16,738 B）与 `worlds/assets/mosaic.png`（17,245 B）；默认世界 19 个实体带 texture（court mosaic + 18 个 stone），其余保持原样。
+- 实现：安全路径校验与未注入默认 texture；纹理缓存/白色回退/同 URL 只取一次；相邻同纹理合并 draw run；选择区间仍按全局 vertex_index；ortho + 世界包围球 + 一次性 depth-only 阴影 pass；3×3 PCF、bias 0.0015、法线偏移 0.03、仅太阳项受阴影、轻量 Blinn-Phong 高光；阴影管线失败时的 `shadePlain` 降级入口（本次未强制触发）。
+- Edge 实测：默认世界石纹立柱/台阶与 mosaic 地面可见、方向性阴影清晰；临时把太阳方向翻为 `[0.86,-0.42,0.34]` 后画面与阴影同步翻转并恢复；缺纹理 `assets/missing.png` 回退为只有 checker 的地面、不崩溃；非法 `../x.png` 在世界热重载时显示字段错误并保留旧世界，在编辑器和 AI 预览中也被拒绝；编辑器改纹理/清空/两次撤销、AI 两条指令（材质纹理 + 颜色）预览/一步撤销、游玩按 E 点亮金心均回归通过；生产 preview 通过。
+- 自动化新增：纹理路径合法/非法、默认世界、setMaterial 原子性、describeCommand、提示词/协议、AI 计划、draw run 分组、URL 解析、ortho/包围球、纹理缓存加载与失败只报一次。
+- 未实测项：真实鼠标环顾手感、帧率、无 WebGPU 设备降级、控制台日志原文抓取（历史遗留）；无阴影降级分支未强制触发；阴影质量以多张截图目视判断，未逐像素测量。
+- 已知限制：纹理无 mipmap（远处可能轻微闪烁）；仅本地 PNG/WebP/JPEG 的 RGB 颜色；失败 URL 缓存为白色，修复文件后需刷新页面；阴影为整世界静态 2048² 单张图、无级联/动态物体；仅 Sun 项受阴影，高光为固定指数。
+- 清理：页面已回到 `http://localhost:5173/` 的干净初始世界（显示 M4）；临时缺纹理/非法路径/翻转太阳方向均已恢复；preview 已关闭；工作树在文档提交后干净。
+- Next suggested task: 制作人按 `docs/SPEC-m4.md` Part B B3 验收 M4 → 通过后决定公网部署或 M5。
