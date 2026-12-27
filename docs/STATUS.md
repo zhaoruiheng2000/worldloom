@@ -1,12 +1,13 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 15:32（Asia/Shanghai）· 更新人：DeepSeek
+> 最后更新：2026-12-27 15:45（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
-- **M0「第一帧」** — 规格：`docs/SPEC-v0.0.1.md`
-- 状态：**已通过制作人验收（2026-12-27，制作人确认环顾正常）**
-- 归属：Codex 实现（`73cc2c6`）；DeepSeek 评审（见 `docs/reviews/M0-review-2026-12-27.md`）
+- **M1「可编辑内核 + 最小编辑器」** — 规格：`docs/SPEC-m1.md`
+  - 状态：**M1a 进行中**（WorldStore + 命令层 + 主应用接线，无 UI）；M1b 待 M1a 评审通过后开始
+  - 实现：Codex（本地 CLI `codex exec`，GPT-6.3 Astra，低推理档位），由 DeepSeek 驱动与评审
+- **M0「第一帧」** — 已通过制作人验收（2026-12-27，制作人确认环顾正常）；规格 `docs/SPEC-v0.0.1.md`；评审见 `docs/reviews/M0-review-2026-12-27.md`
 
 ## 已完成
 
@@ -26,13 +27,13 @@
 
 ## 进行中
 
-- 无。
+- **M1a**（Codex，DeepSeek 驱动）：`docs/SPEC-m1.md` Part A —— WorldStore、命令层、测试、主应用接入。
 
 ## 下一步（建议）
 
-1. **请制作人确认 M1 方向**：建议按 `docs/ARCHITECTURE.md` 第 5 节做 **M1「可编辑内核 + 最小编辑器」**——先 WorldStore/命令层（M1a，纯逻辑），再薄壳编辑器（M1b）。确认后由评审写 `docs/SPEC-m1.md` 与实现指令。
-2. 公开发布（GitHub 仓库 / Pages / 链接）由制作人决定时机；技术上已支持子路径部署。**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
-3. 未排期的 P2：`src/world/validate.ts` 等文件格式化；M1 时顺带处理。
+1. M1a 完成后由 DeepSeek 评审（读代码、重跑 typecheck/test/build、浏览器回归 M0）；通过后启动 M1b（最小编辑器 UI）。
+2. M1b 完成后评审 + 制作人验收（按 `docs/SPEC-m1.md` B7 清单）。
+3. 公开发布（GitHub 仓库 / Pages / 链接）由制作人决定时机；技术上已支持子路径部署。**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
 4. M1 通过后再考虑 M2（AI 生成层，复用同一命令层）。
 
 ## 阻塞与风险
