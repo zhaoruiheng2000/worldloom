@@ -66,12 +66,13 @@
 | `rotationDegrees` | 否 | 3 个有限数字 | `[0, 0, 0]` | 欧拉角，度 |
 | `scale` | 否 | vec3，各分量 0 < x ≤ 1000 | `[1, 1, 1]` | 局部缩放 |
 | `color` | 是 | 颜色 | — | 基础色（sRGB） |
-| `material` | 否 | 对象，允许键见下 | `{ pattern: "none", patternScale: 1 }` | |
+| `material` | 否 | 对象，允许键见下 | `{ pattern: "none", patternScale: 1 }`（`texture` 缺失不注入） | |
 | `interaction` | 否 | 对象，允许键见下 | 无（不注入默认值） | M3 可交互对象（可选字段） |
 
 `material` 对象允许键：
 - `pattern`：`"none"` \| `"checker"` \| `"grid"`，默认 `"none"`。
 - `patternScale`：数字，0.05 ≤ x ≤ 100，默认 `1`（局部空间单元尺寸，米）。
+- `texture`（可选，M4）：字符串，必须匹配 `^assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|webp|jpe?g)$` 且总长不超过 200 字符；仅小写字母、数字、`_`、`-`、`/`，不含 `..`、空白或协议。文件位于 `worlds/assets/`，运行时通过 `assets/…` 引用（开发与构建由 Vite publicDir 提供）。缺失时不产生该字段；字段值缺失或加载失败时渲染器回退为 1×1 白色纹理。非法路径报 `SCHEMA_ERROR`，路径 `$.entities[i].material.texture`。
 
 `interaction` 对象（可选；存在时该实体可被玩家在游玩模式中交互）允许键：
 - `prompt`：必填，字符串 1..40 字，交互提示语（HUD 显示为 `按 E：<prompt>`）。
@@ -89,11 +90,13 @@
 | `plane` | XZ 平面上的正方形 | x/z ∈ [−0.5, 0.5]，y = 0；法线 +Y（单面） |
 | `cylinder` | 轴向 +Y 的圆柱 | 半径 0.5，高 1（y ∈ [−0.5, 0.5]）；侧面平滑法线，顶/底平法线；圆周 32 段 |
 
-## 4. 颜色、光照与图案
+## 4. 颜色、光照、图案与纹理
 
 - 颜色转线性：`c_lin = c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055)^2.4`。
 - 光照（建议实现）：`L = baseColorLin × (ambient.colorLin × ambient.intensity + sun.colorLin × sun.intensity × max(dot(N, normalize(−sun.direction)), 0))`；`L` clamp 到 0..1 后转回 sRGB 输出。
 - 图案（`checker` / `grid`）在实体局部空间按 `patternScale` 计算：`checker` 为两阶明暗交替方块；`grid` 为底色 + 暗色格线。具体明暗幅度由渲染器决定，但须可辨。
+- 纹理（M4）：存在 `material.texture` 时，按 sRGB 采样并转为线性，RGB 与实体基础色、图案 tint、光照**相乘**（`base = colorLin × textureLin × patternTint`）。纹理坐标复用图案坐标（缩放后的局部米数 ÷ `patternScale`），使用 repeat + linear 采样；`pattern` 照常叠加。当前实现不生成 mipmap（已知限制）。
+- 表现层（M4）：方向光使用 3×3 PCF 阴影（只衰减太阳项，环境光不受阴影影响），并叠加固定指数的轻量 Blinn-Phong 高光；这些由渲染器根据现有 `lighting.sun` 自动计算，不引入新的世界字段。
 
 ## 5. 错误模型
 

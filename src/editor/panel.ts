@@ -34,6 +34,7 @@ export function panel(store: WorldStore, view: () => World['camera'], reset: () 
     field('name').value = e.name ?? ''
     field('pattern').value = e.material.pattern
     field('patternScale').value = String(e.material.patternScale)
+    field('texture').value = e.material.texture ?? ''
     for (const key of vectors)
       e[key].forEach((n, i) => field(key + '.' + i).value = String(n))
   }
@@ -99,6 +100,14 @@ export function panel(store: WorldStore, view: () => World['camera'], reset: () 
   bind('patternScale', ({ id, material }, value) => ({
     type: 'entity.setMaterial', id, material: { ...material, patternScale: number(value) }
   }))
+  bind('texture', ({ id, material }, value) => {
+    const { texture: _cleared, ...rest } = material
+    const texture = value.trim()
+    return {
+      type: 'entity.setMaterial', id,
+      material: texture ? { ...rest, texture } : rest,
+    }
+  })
   for (const key of vectors) for (const i of [0, 1, 2]) {
     bind(key + '.' + i, (e, value) => {
       const vector: Vec = [...e[key]]

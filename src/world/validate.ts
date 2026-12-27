@@ -1,4 +1,5 @@
 import type { Result, World, WorldError, Vec } from './types'
+import { isTexturePath } from './texture-path'
 
 type Fields = Record<string, unknown>
 const object = (v: unknown): v is Fields => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -62,6 +63,9 @@ export function validate(value: unknown): Result {
     material: (v = {},p) => record({
       pattern: optional(choice('checker','grid','none'),'none'),
       patternScale: optional(number(.05,100),1),
+      texture: optional((v,p) => isTexturePath(v)
+        ? v
+        : error(p,'必须是 assets/ 下的安全纹理路径（小写字母、数字、_、-、/；支持 png、webp、jpg、jpeg；最多 200 字符）')),
     })(v,p),
     interaction: optional(record({
       prompt: string(40,1), range: number(.5,20), color,

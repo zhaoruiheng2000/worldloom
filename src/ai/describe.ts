@@ -1,3 +1,5 @@
+import { isTexturePath } from '../world/texture-path'
+
 const invalid = '无效命令'
 function vector(v: unknown, min = -Infinity, max = Infinity) {
   return Array.isArray(v) && v.length === 3 &&
@@ -9,11 +11,12 @@ function validId(id: unknown) {
 
 function validMaterial(value: unknown, partial: boolean) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
-  const { pattern, patternScale } = value as Record<string, unknown>
-  return Object.keys(value).every(k => k === 'pattern' || k === 'patternScale') &&
+  const { pattern, patternScale, texture } = value as Record<string, unknown>
+  return Object.keys(value).every(k => k === 'pattern' || k === 'patternScale' || k === 'texture') &&
     ((partial && pattern === undefined) || pattern === 'grid' || pattern === 'none' || pattern === 'checker') &&
     ((partial && patternScale === undefined) ||
-      (typeof patternScale === 'number' && patternScale >= 0.05 && patternScale <= 100))
+      (typeof patternScale === 'number' && patternScale >= 0.05 && patternScale <= 100)) &&
+    (texture === undefined || isTexturePath(texture))
 }
 
 function transform(c: Record<string, unknown>) {
@@ -56,8 +59,9 @@ export function describeCommand(command: unknown): string {
         return vector(c.color, 0, 1) ? prefix + '颜色为 [' + c.color + ']' : invalid
       case 'entity.setMaterial': {
         if (!validMaterial(c.material, false)) return invalid
-        const { pattern, patternScale } = c.material as Record<string, unknown>
-        return prefix + `材质为 ${pattern}（单元尺寸 ${patternScale}）`
+        const { pattern, patternScale, texture } = c.material as Record<string, unknown>
+        const tex = typeof texture === 'string' ? `，纹理 ${texture}` : ''
+        return prefix + `材质为 ${pattern}（单元尺寸 ${patternScale}${tex}）`
       }
       case 'entity.setInteraction': {
         if (c.interaction === null) return '清除实体 ' + id + ' 的交互'

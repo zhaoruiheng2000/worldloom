@@ -30,11 +30,11 @@ M2a 提供纯函数和 WorldStore 接口，M2b 起在编辑模式的「AI 协作
 
 | type | 其余字段与语义 |
 | --- | --- |
-| entity.add | entity 对象，必填 primitive 和 color。可选 id、name、position、rotationDegrees、scale、material。省略 id 时从 entity-001 起取最小可用编号。 |
+| entity.add | entity 对象，必填 primitive 和 color。可选 id、name、position、rotationDegrees、scale、material（其内可含 texture）。省略 id 时从 entity-001 起取最小可用编号。 |
 | entity.remove | id，不能删除最后一个实体。 |
 | entity.setTransform | id，另给 position、rotationDegrees、scale 至少一项。每项整体替换。 |
 | entity.setColor | id、color。 |
-| entity.setMaterial | id、material，必须同时提供 pattern 与 patternScale。 |
+| entity.setMaterial | id、material，必须同时提供 pattern 与 patternScale，可选 texture（只能引用下方列出的已有资源）。 |
 | entity.setName | id、name，最多 80 字的字符串，或 null 清除名称。 |
 | entity.setInteraction | id、interaction：`{prompt（1..40 字）, range（0.5..20）, color（颜色）}`，或 null 清除交互。 |
 | meta.setName | name，1..80 字的世界名称字符串。 |
@@ -42,6 +42,8 @@ M2a 提供纯函数和 WorldStore 接口，M2b 起在编辑模式的「AI 协作
 每步须保留 1..500 个实体。新增 id 必须唯一，匹配 `^[a-z][a-z0-9_-]{0,63}$`。修改或删除须引用该步已存在的 id。不要添加表外字段。世界及其嵌套对象拒绝未知字段。
 
 primitive 取 box、plane 或 cylinder。颜色为三个 0..1 的 sRGB 分量。右手系，+Y 向上，单位米。位置各分量 -10000..10000，旋转用度，均默认 [0,0,0]。缩放各分量大于 0 且不超过 1000，默认 [1,1,1]。新增时材质字段可省，pattern 取 none（默认）、grid 或 checker，patternScale 为 0.05..100，默认 1。
+
+`material` 可选 `texture`（M4）：必须是 `assets/` 开头的安全本地纹理路径（仅小写字母、数字、`_`、`-`、`/`，扩展名限 `.png`/`.webp`/`.jpg`/`.jpeg`，总长不超过 200 字符，不能含 `..` 或协议）；省略即无纹理。**当前随包可用纹理只有 `assets/stone.png`（浅灰蓝石砖）与 `assets/mosaic.png`（暖色/蓝灰镶嵌地砖），只能引用存在资源，不得编造其他文件。** 纹理采样值会和实体颜色、图案与光照相乘，不会替换基础色。修改提示词、新建提示词都会写出这条规则与两张可用纹理；`entity.setMaterial` 的预览描述会显示所用纹理路径。
 
 实体可选 `interaction` 对象（M3）：仅含 `prompt`（1..40 字字符串）、`range`（0.5..20 米）、`color`（颜色）；均必填，缺失则无交互。存在于实体 JSON 中，也会出现在修改提示词的世界摘要里。
 

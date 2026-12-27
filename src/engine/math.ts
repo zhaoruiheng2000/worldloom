@@ -23,6 +23,16 @@ export function perspective(fov:number, aspect:number, near:number, far:number) 
   const f = 1/Math.tan(rad(fov)/2), z = far/(near-far)
   return [f/aspect,0,0,0, 0,f,0,0, 0,0,z,-1, 0,0,z*near,0]
 }
+// Orthographic projection of view-space coordinates; near/far are positive
+// distances in front of the camera and map to WebGPU depth 0 / 1.
+export function ortho(left:number, right:number, bottom:number, top:number, near:number, far:number) {
+  return [
+    2/(right-left),0,0,0,
+    0,2/(top-bottom),0,0,
+    0,0,1/(near-far),0,
+    -(right+left)/(right-left),-(top+bottom)/(top-bottom),near/(near-far),1,
+  ]
+}
 export function lookAt(eye:Vec, target:Vec) {
   const z = normalize(sub(eye,target))
   const x:Vec = z[0] || z[2] ? normalize(cross([0,1,0],z)) : [1,0,0]

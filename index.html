@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Worldloom · M3</title>
+<title>Worldloom · M4</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/src/app/hud.css">
 <link rel="stylesheet" href="/src/editor/editor.css">
@@ -12,7 +12,7 @@
 <canvas id="world"></canvas>
 <main id="hud-root">
   <header><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="#ffce88" stroke-width="2"><path d="M16 2 30 10 16 18 2 10Z M2 17 16 25 30 17 M2 24 16 32 30 24 M16 2V18"/></svg>
-  <div>Worldloom · M3<strong id="world-name"></strong></div></header>
+  <div>Worldloom · M4<strong id="world-name"></strong></div></header>
   <aside id="status-message">正在载入世界…</aside>
   <section id="error-panel" hidden><b>世界加载失败</b><pre></pre><button>重新加载</button></section>
   <footer><span id="lock">点击画面开始</span>
@@ -53,6 +53,8 @@
     <div class="vector">颜色<label>R<input data-field="color.0" type="number" step="any"></label><label>G<input data-field="color.1" type="number" step="any"></label><label>B<input data-field="color.2" type="number" step="any"></label></div>
     <label>图案<select data-field="pattern"><option>none</option><option>checker</option><option>grid</option></select></label>
     <label>图案尺寸<input data-field="patternScale" type="number" step="any"></label>
+    <label>纹理<input data-field="texture" list="texture-list" placeholder="assets/stone.png" autocomplete="off" spellcheck="false"></label>
+    <datalist id="texture-list"><option value="assets/stone.png"></option><option value="assets/mosaic.png"></option></datalist>
     <button id="btn-delete">删除实体</button>
   </div>
   <div id="ai-panel">

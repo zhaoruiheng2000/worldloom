@@ -9,7 +9,7 @@ export type EntityInit = {
   rotationDegrees?: Vec
   scale?: Vec
   color: Vec
-  material?: { pattern?: Material['pattern']; patternScale?: number }
+  material?: Partial<Material>
 }
 
 export type WorldCommand =

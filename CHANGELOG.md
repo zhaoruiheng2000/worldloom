@@ -26,3 +26,4 @@
 - **accept(m1)：** 制作人验收通过（2026-12-27）。
 - **feat(m2b)** 编辑模式新增「AI 协作」面板：用自带 AI 复制修改/新建提示词、粘贴 `worldloom.ai-plan` 或完整 `.world.json`、解析预览、批量应用（一步撤销）、整份替换警告与清空历史；预览随世界变化失效；不联网、不存 Key。HUD 标题更新为 M2。
 - **feat(m3)** 游玩模式（第一人称步行、重力、AABB 碰撞、奔跑、跳跃、台阶自动抬升、坠落重生、出生点自动寻找可站立表面）；可交互实体（可选 `interaction` 字段、`entity.setInteraction` 命令、AI 提示词/协议同步、按 E 经 WorldStore 点亮心形）；新增 `src/play/` 纯逻辑与 17 项测试；HUD 标题 M3。
+- **feat(m4)** 本地纹理资产管线：`material.texture` 可选安全路径、原创 `assets/stone.png` / `assets/mosaic.png` 与生成脚本、纹理缓存/白色回退、按纹理合并 draw run；WebGPU 方向光阴影（2048² depth32float、3×3 PCF、世界变化时重算）与轻量 Blinn-Phong 高光；编辑器「纹理」输入、AI 提示词/协议/预览同步、默认世界 19 个实体用上纹理；新增 32 项测试（共 155 项）；HUD 标题 M4。

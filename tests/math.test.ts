@@ -1,6 +1,7 @@
 import {expect,test} from 'vitest'
-import {identity,mul,normalize,dot,cross,sub,perspective,lookAt,model,transform} from '../src/engine/math'
+import {identity,mul,normalize,dot,cross,sub,perspective,ortho,lookAt,model,transform} from '../src/engine/math'
 import {meshes,vertices,stride,linear} from '../src/engine/mesh'
+import {worldBounds,boundingSphere,entityBounds} from '../src/engine/bounds'
 import {Camera} from '../src/engine/camera'
 import type {Entity,World} from '../src/world/types'
 
@@ -21,6 +22,26 @@ test('view and WebGPU depth',()=>{
   expect(p[5]).toBeCloseTo(1)
   expect(transform(p,[0,0,-1])[2]).toBeCloseTo(0)
   expect(transform(p,[0,0,-10])[2]/10).toBeCloseTo(1)
+})
+test('orthographic projection maps view-space near/far to WebGPU 0/1',()=>{
+  const m=ortho(-2,2,-2,2,1,10)
+  const near=transform(m,[0,0,-1]), far=transform(m,[0,0,-10])
+  expect(near[0]).toBeCloseTo(0); expect(near[1]).toBeCloseTo(0); expect(near[2]).toBeCloseTo(0)
+  expect(far[0]).toBeCloseTo(0); expect(far[1]).toBeCloseTo(0); expect(far[2]).toBeCloseTo(1)
+  expect(transform(m,[2,2,-1])[0]).toBeCloseTo(1)
+  expect(transform(m,[-2,-2,-1])[1]).toBeCloseTo(-1)
+})
+test('world bounds union entities and produce a bounding sphere for shadows',()=>{
+  const box=(id:string,x:number):Entity=>({id,primitive:'box',position:[x,0,0],rotationDegrees:[0,0,0],
+    scale:[2,2,2],color:[1,1,1],material:{pattern:'none',patternScale:1}})
+  const bounds=worldBounds([box('a',0),box('b',4)])!
+  expect(bounds.min).toEqual([-1,-1,-1])
+  expect(bounds.max).toEqual([5,1,1])
+  const sphere=boundingSphere(bounds)
+  expect(sphere.center).toEqual([2,0,0])
+  expect(sphere.radius).toBeCloseTo(Math.sqrt(11))
+  expect(worldBounds([])).toBeUndefined()
+  expect(entityBounds({...box('p',0),primitive:'plane'}).max[1]).toBeCloseTo(.0005)
 })
 test('unit dimensions, outward winding and single-sided horizontal plane',()=>{
   expect(meshes.plane).toHaveLength(6)

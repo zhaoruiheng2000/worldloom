@@ -1,5 +1,6 @@
 export type Vec = [number, number, number]
 export type Interaction = { prompt: string, range: number, color: Vec }
+export type Material = { pattern: 'none' | 'grid' | 'checker', patternScale: number, texture?: string }
 export type Entity = {
   id: string
   name?: string
@@ -8,7 +9,7 @@ export type Entity = {
   rotationDegrees: Vec
   scale: Vec
   color: Vec
-  material: { pattern: 'none' | 'grid' | 'checker', patternScale: number }
+  material: Material
   interaction?: Interaction
 }
 type Light = { color: Vec, intensity: number }

@@ -4,7 +4,9 @@ const rules = `仅用原创设定，不输出第三方版权内容。未知世�
 entities 始终为 1..500 个实体。id 全局唯一，匹配 ^[a-z][a-z0-9_-]{0,63}$。
 primitive 为 box、plane 或 cylinder。所有颜色 color 均为 sRGB [r,g,b]，各分量 0..1。
 实体可选字段：name 为最多 80 字的字符串；position 三分量各 -10000..10000，rotationDegrees 为三个欧拉角，两者默认 [0,0,0]；
-scale 三分量均 > 0 且 ≤ 1000，默认 [1,1,1]；material 对象内 pattern 可选 none（默认）、grid、checker，patternScale 为 0.05..100（默认 1），省略材质时同样使用默认值。
+scale 三分量均 > 0 且 ≤ 1000，默认 [1,1,1]；material 对象内 pattern 可选 none（默认）、grid、checker，patternScale 为 0.05..100（默认 1），
+可选 texture 为 assets/ 下的本地纹理路径（小写字母、数字、_、-、/；扩展名仅 .png/.webp/.jpg/.jpeg；最多 200 字符，不能含 .. 或协议），省略材质时使用默认值且无纹理。
+可用纹理只有 assets/stone.png（浅灰蓝石砖）与 assets/mosaic.png（暖色/蓝灰镶嵌地砖）；只能引用存在资源，不得编造其他文件。纹理采样值会与实体颜色和图案相乘叠加。
 可选 interaction 对象仅含 prompt（1..40 字字符串）、range（0.5..20）、color（颜色）；省略则无交互。`
 
 export function buildEditPrompt(world: Readonly<World>, request: string): string {
@@ -17,7 +19,7 @@ entity.add：entity 对象必填 primitive、color，可选 id（省略取最小
 entity.remove：id，删除后至少保留一个实体。
 entity.setTransform：id 和 position、rotationDegrees、scale 中至少一项，提供的向量整体替换。
 entity.setColor：id、color。
-entity.setMaterial：id、material 对象，必须同时提供 pattern 和 patternScale。
+entity.setMaterial：id、material 对象，必须同时提供 pattern 和 patternScale，可选 texture（只能引用上述可用纹理；不写则无纹理）。
 entity.setName：id、name（最多 80 字的字符串或 null，null 清除名称）。
 entity.setInteraction：id、interaction（上述 interaction 对象，或 null 清除交互）。
 meta.setName：name（1..80 字的世界名称字符串）。
