@@ -24,6 +24,8 @@ npm.cmd run dev
 
 请用启用硬件加速的最新版桌面 Chrome 或 Edge，通过 localhost 访问。直接双击 HTML 无法加载世界。
 
+> 若访问 npm 官方源不稳定，可在你自己的机器上临时使用镜像：`npm.cmd install --registry=https://registry.npmmirror.com`（`package-lock.json` 保持官方源，不要改成镜像地址）。
+
 ## 检查与静态预览
 
 ```powershell

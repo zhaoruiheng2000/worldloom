@@ -1,0 +1,6 @@
+# 跨平台 / 跨 AI 工具的行尾与二进制约定
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.jpg binary
+*.ico binary

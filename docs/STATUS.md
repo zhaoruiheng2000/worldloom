@@ -1,11 +1,11 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 15:22（Asia/Shanghai）· 更新人：DeepSeek（评审）
+> 最后更新：2026-12-27 15:32（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
 - **M0「第一帧」** — 规格：`docs/SPEC-v0.0.1.md`
-- 状态：**已实现，技术评审通过，待制作人验收**
+- 状态：**已通过制作人验收（2026-12-27，制作人确认环顾正常）**
 - 归属：Codex 实现（`73cc2c6`）；DeepSeek 评审（见 `docs/reviews/M0-review-2026-12-27.md`）
 
 ## 已完成
@@ -19,6 +19,10 @@
 - [x] 项目骨架：`README.md`、`LICENSE`（MIT）、`CHANGELOG.md`、`.gitignore`
 
 - [x] M0 运行时、示例、测试与使用说明（Codex）
+- [x] M0 制作人验收通过（2026-12-27）
+- [x] P1：`package-lock.json` 的 85 处下载地址由 npmmirror 改回 `registry.npmjs.org`；JSON 与 `npm ls` 校验通过
+- [x] P2：`vite.config.ts` 增加 `base: './'`；构建产物通过 `/worldloom/` 子路径静态站实测渲染正常（同时新增 `.gitattributes` 统一 LF 行尾）
+- [x] 组合架构：`docs/ARCHITECTURE.md`、`docs/decisions/0002-composable-architecture.md`；`AGENTS.md` 增加阅读项与「组合纪律」
 
 ## 进行中
 
@@ -26,24 +30,24 @@
 
 ## 下一步（建议）
 
-1. 制作人在浏览器中人工验收（见 `docs/WORKFLOW.md` 第 8 节与评审记录；重点补验真实鼠标转头手感、帧率）。
-2. 验收通过后：修 P1 锁文件镜像地址 → 建 GitHub 仓库 → GitHub Pages 部署 demo（需设置 Vite base）。
-3. 发布 demo 链接，按调研笔记去 The Seed Discord / RFC 0002 / OriEra Discussions 等打招呼。
-4. 由制作人决定 M1 方向（步行碰撞 / 编辑器 / AI 生成层等）。
+1. **请制作人确认 M1 方向**：建议按 `docs/ARCHITECTURE.md` 第 5 节做 **M1「可编辑内核 + 最小编辑器」**——先 WorldStore/命令层（M1a，纯逻辑），再薄壳编辑器（M1b）。确认后由评审写 `docs/SPEC-m1.md` 与实现指令。
+2. 公开发布（GitHub 仓库 / Pages / 链接）由制作人决定时机；技术上已支持子路径部署。**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
+3. 未排期的 P2：`src/world/validate.ts` 等文件格式化；M1 时顺带处理。
+4. M1 通过后再考虑 M2（AI 生成层，复用同一命令层）。
 
 ## 阻塞与风险
 
 - 本机 npm 受 PowerShell 执行策略影响，已约定统一用 `npm.cmd`。
 - WebGPU 需要最新版 Chrome / Edge 且启用硬件加速；本机有 Edge 与 RTX 5060，已在 Edge 验证画面和鼠标锁定。
 - 项目名 `Worldloom（织界）` 为暂定工作名，最终由制作人决定。
-- `package-lock.json` 的 `resolved` 地址指向 npmmirror 镜像，公开推送前应改为官方源并复验（P1，非 M0 功能阻断）。
-- dev（PID 21652）与 preview（PID 23160）两个本地服务仍在运行，供制作人验收使用。
+- P1 锁文件已改回官方源；本机未能对官方源做一次全新的 `npm ci`（网络不稳），仅完成锁文件 JSON、`npm ls` 与既有依赖验证。正式发布前可在网络正常时跑一次干净安装复验。
+- dev 服务器仍在运行（PID 21652，`http://localhost:5173/`）；preview 服务器（PID 23160）与临时子路径测试服务器已停止并清理。
 
 ## 未验证 / 待制作人确认
 
-- 官方 npm 源首次连接重置，首次安装单次指定 npmmirror，锁文件使用镜像地址，未修改全局配置（公开前需处理）。
+- 真实鼠标环顾已由制作人确认正常；帧率、无 WebGPU 降级、控制台未捕获异常抓取仍未验证。
 - 采用 Vite publicDir 并忽略 worlds 的 HMR，静态几何在换世界时合批。按契约将规格中的版本错误归为 SCHEMA_ERROR，契约未改。
-- 评审人未独立验证：真实鼠标移动转头（系统级鼠标输入授权超时；指针锁定本身已确认成功）、帧率测量、无 WebGPU 降级、控制台未捕获异常抓取。详见评审记录第 5 节。
+- M1 方向待制作人确认；`docs/ARCHITECTURE.md` 中的 M1 命令集为最小提议，规格阶段可调整。
 - 远程仓库、演示部署尚未建立。
 
 ## Handoff — DeepSeek（DSH）— 2026-12-27 15:00
@@ -80,3 +84,11 @@
 - 未独立验证：真实鼠标转头、帧率、无 WebGPU 降级、控制台日志（原因见评审记录）。
 - 发现：P0 无；P1 = 锁文件 `resolved` 指向 npmmirror，公开前改官方源；P2 = GitHub Pages base、格式化、遗留本地服务。
 - Next suggested task: 制作人人工验收 →（通过后）修 P1 锁文件 → 建远程仓库与 Pages 部署 → 对外发布 demo。
+
+## Handoff — DeepSeek（DSH）— 2026-12-27 15:32
+- Task: M0 验收收尾；P1/P2 修复；建立组合架构与下一颗螺丝提案
+- Changed: `vite.config.ts`（base './'）、`package-lock.json`（官方源）、`README.md`（镜像用法说明）、`.gitattributes`、`docs/ARCHITECTURE.md`、`docs/decisions/0002-composable-architecture.md`、`AGENTS.md`（阅读顺序 + 组合纪律）、`docs/STATUS.md`、`CHANGELOG.md`
+- Verified: `npm.cmd run typecheck` 通过；`test` 32/32 通过；`build` 通过；产物引用为 `./assets/...`；锁文件 85 处改官方源、`npm ls` 正常；用临时静态服务器把 `dist/` 挂到 `/worldloom/` 子路径并在 Edge 中实测渲染成功（服务已清理）；dev 5173 仍正常。
+- How to open: `http://localhost:5173/`（dev 服务器仍在运行）。
+- Known issues / risks: 未在官方源做全新 `npm ci`；P2 格式化未做；M1 方向待制作人确认；仓库未设远程。
+- Next suggested task: 制作人确认 M1 方向 → 评审写 `docs/SPEC-m1.md` → 交实现 AI（Codex 或任一模型）按规格实现 M1a/M1b。
