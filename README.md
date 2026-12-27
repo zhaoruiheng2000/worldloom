@@ -3,6 +3,10 @@
 > 一个开源、AI 原生、数据驱动的 3D 世界运行时。  
 > **世界是一份 JSON；引擎把它变成能走进去的画面；任何 AI 都能读懂、修改、验证它。**
 
+**在线体验：** [zhaoruiheng2000.github.io/worldloom](https://zhaoruiheng2000.github.io/worldloom/)（桌面 Chrome / Edge，硬件加速 WebGPU）  
+**源码仓库：** [github.com/zhaoruiheng2000/worldloom](https://github.com/zhaoruiheng2000/worldloom) · MIT License  
+[![Test and deploy to GitHub Pages](https://github.com/zhaoruiheng2000/worldloom/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/zhaoruiheng2000/worldloom/actions/workflows/deploy-pages.yml)
+
 当前里程碑：**M5「分发 / 协作」已完成，待制作人验收**。新增自包含世界包 `.worldpack`（世界 + 引用纹理）、语义版本对比与静态子路径发布验证；漫游、游玩、编辑、AI 协作和 M4 纹理/阴影（M0–M4）继续可用。
 
 ![默认世界：石纹立柱、镶嵌地面与方向光阴影](docs/reviews/assets/m4-textures-shadows.webp)
@@ -111,6 +115,7 @@ Worldloom 应用本身**不联网、不调用模型、不保存任何 API Key**�
 ### 发布到静态站点
 
 - `npm.cmd run build` 生成完整的 `dist/`（`index.html`、带哈希的 JS/CSS、`assets/stone.png`、`assets/mosaic.png`、`tower-floor-01.world.json`）。把整个 `dist/` 上传到任意静态站点即可，不需要后端或数据库；根路径和子路径（例如 `https://example.com/worldloom/`，依赖 Vite 的 `base: './'` 与 `document.baseURI` 解析）都支持，已用本地 `/worldloom/` 静态服务器实测加载、纹理/阴影、版本对比与导出世界包。
+- 本仓库已配置 [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)：推送到 `main` 会自动运行 `npm ci`、`typecheck`、`test`、`build` 并部署 `dist/` 到 GitHub Pages，线上实例为 <https://zhaoruiheng2000.github.io/worldloom/>。
 - 世界包导出/导入使用浏览器 Web Crypto 做 SHA-256，需要 `https://` 或 `localhost` 安全上下文；`file://` 直接打开 HTML 仍不支持。应用本身不联网、不调用 AI、不上传世界数据；是否公开部署以及部署到哪里仍由制作人决定。
 - 不在 M5：多人实时协作、账号/云端存储、在线发布后台、社区分享、数字签名、压缩 ZIP/deflate、ZIP64、图片格式转换、模型/音频。
 

@@ -32,3 +32,4 @@
 - **docs(m5)：** 写入 `docs/SPEC-m5.md` 与 ADR 0004（stored-ZIP `.worldpack` 传输容器、语义版本对比、静态子路径发布）；世界契约不变。
 - **feat(m5)** 世界包与版本对比：零依赖 stored-ZIP 读写、manifest + SHA-256、自包含引用纹理、确定性导出、严格导入校验与错误路径；浏览器资产登记/对象 URL 覆盖与清理；编辑器新增「导出世界包」「导入 `.worldpack`」；版本对比（旧文件/世界包/磁盘版本，只读语义 diff 与过期提示）；新增 `src/package/`、`src/diff/`、`src/app/assets.ts` 与 18 项测试（共 173 项）；HUD 标题 M5。
 - **review(m5)：** 实现完成、自测通过（typecheck / 173 项测试 / build / Edge 实测导出、导入、包内纹理覆盖、重导出、损坏包拒绝、缺纹理拒绝、版本对比与过期、AI 整份替换清理覆盖、游玩回归、preview 与 `/worldloom/` 子路径部署）；记录见 `docs/reviews/M5-review-2026-12-27.md`；待制作人验收。
+- **chore(repo)：** 仓库公开到 GitHub（`zhaoruiheng2000/worldloom`，MIT），补齐仓库描述、主页与主题；更新 `AGENTS.md` 与 `docs/WORKFLOW.md` 到 M5 现状；新增 `.github/workflows/deploy-pages.yml`（Node 24 Actions，推送 `main` 自动 typecheck/test/build 并部署 GitHub Pages），线上 <https://zhaoruiheng2000.github.io/worldloom/> 实测可用。

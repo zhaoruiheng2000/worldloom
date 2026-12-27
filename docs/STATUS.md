@@ -1,12 +1,13 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 20:33（Asia/Shanghai）· 更新人：DeepSeek
+> 最后更新：2026-12-27 21:01（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
 - **M5「分发 / 协作」** — 规格：`docs/SPEC-m5.md`
   - 状态：**实现完成、自测通过，待制作人验收**（DeepSeek 直接实现，未动用 GPT / Codex 额度）；记录见 `docs/reviews/M5-review-2026-12-27.md`，实现提交 `fbc639d`
   - 内容：M5a 自包含世界包 `.worldpack`（stored-ZIP、manifest + SHA-256、规范 world.json + 引用纹理、确定性导出、严格导入、对象 URL 资产覆盖与清理）+ M5b 只读语义版本对比（旧文件/旧世界包/磁盘版本，结果自动过期）+ 静态根路径/`/worldloom/` 子路径发布验证
+  - 发布：公开仓库 <https://github.com/zhaoruiheng2000/worldloom>；GitHub Pages 线上 <https://zhaoruiheng2000.github.io/worldloom/>（2026-12-27 自动部署成功）
 - **M4「资产 / 表现层」** — 规格：`docs/SPEC-m4.md`
   - 状态：**已通过制作人验收（2026-12-27）**（DeepSeek 直接实现，未动用 GPT / Codex 额度）；记录见 `docs/reviews/M4-review-2026-12-27.md`，实现提交 `0aa486c`
   - 内容：M4a 纹理资产管线（可选 `material.texture`、原创 stone/mosaic 与生成脚本、缓存/白色回退、draw run、编辑器/AI 同步）+ M4b 方向光阴影（2048² 深度图、3×3 PCF、世界变化重算）与轻量 Blinn-Phong 高光
@@ -59,7 +60,7 @@
 
 ## 待制作人验收
 
-- **M5**：请制作人按 `docs/SPEC-m5.md`「验收清单」验收（页面在 `http://localhost:5173/`，已刷新为干净初始世界）：编辑模式「导出世界包」并保存 → 改名字/纹理 → 导入刚导出的 `.worldpack` 看还原 → 试「版本对比」旧文件/磁盘 → 旧 M0–M4 功能顺手回归。
+- **M5**：请制作人按 `docs/SPEC-m5.md`「验收清单」验收：本地页面 `http://localhost:5173/` 或线上 <https://zhaoruiheng2000.github.io/worldloom/>（首次加载可能需几秒）均可。编辑模式「导出世界包」并保存 → 改名字/纹理 → 导入刚导出的 `.worldpack` 看还原 → 试「版本对比」旧文件/磁盘 → 旧 M0–M4 功能顺手回归。
 
 ## 下一步（建议）
 
@@ -243,3 +244,13 @@
 - 已知限制：ZIP 仅 stored、不压缩（默认世界约 88 KB）；无数字签名/发布者身份；无资产内容级 diff、多人实时协作、云端存储；包内对象 URL 覆盖只在当前页面会话生效，刷新后需重新导入；Edge 下载 `.worldpack` 需按弹层/下载页「保存」；Web Crypto 需要 HTTPS 或 localhost。
 - 清理：临时 worldpack、截断包、脚本、临时子路径服务器脚本与 Downloads 中两个测试包已删除，无 `.crdownload`；Edge 已回 `http://localhost:5173/` 的干净 M5 初始画面；preview 与子路径服务器已停；工作树在文档提交后干净。
 - Next suggested task: 制作人按 `docs/SPEC-m5.md`「验收清单」验收 M5 → 通过后决定公网部署或后续方向。
+
+## 发布记录 — DeepSeek（DSH）— 2026-12-27 21:01
+- 触发：制作人明确指示「那就推送github吧，我不知道一个完整的git仓库都要有什么，你看着来吧」；据此创建公开仓库并推送（未发帖、未联系社区、未购买任何服务）。
+- 仓库：<https://github.com/zhaoruiheng2000/worldloom>（public，MIT，`main`）；description 含项目简介与线上地址；homepage 设为 Pages 地址；topics：3d、ai-native、data-driven、game-engine、typescript、webgpu、wgsl、world-runtime。历史提交作者均为 `zhaoruiheng2000 <283524800+zhaoruiheng2000@users.noreply.github.com>`。
+- 推送前整理：扫描已跟踪文件，未发现 token/私钥/本机代理地址/个人邮箱；`.gitignore` 已忽略 `node_modules/`、`dist/`、`.env*`；补充 README 主截图与功能概览；将 `AGENTS.md` 与 `docs/WORKFLOW.md` 从 M0 文案更新到 M5（push/发布改为“仅制作人明确授权后执行”）；新增 `.github/workflows/deploy-pages.yml`。
+- 工作流：`Test and deploy to GitHub Pages`，on push `main` / workflow_dispatch；Node 24；actions/checkout@v6、setup-node@v6、configure-pages@v6、upload-pages-artifact@v5、deploy-pages@v5；执行 `npm ci`、typecheck、test、build 后部署 `dist/`。
+- Pages 开通：`gh` 的 fine-grained PAT 调 REST 创建 Pages 返回 403（缺少 Pages 管理权限），首轮 run `52111659831` 的 build（含 173 项测试）通过但 `Configure Pages` 因 Pages 未启用失败。随后在已登录的 Edge 中打开仓库 Settings → Pages，把 Source 选为 GitHub Actions（`GitHub Pages 源代码已保存`）；再推送 `15d00f6` 触发 run `52112040318`，build 14s + deploy 10s 全绿，Pages 上线。
+- 公网验证：`https://zhaoruiheng2000.github.io/worldloom/` 返回 200，标题 `Worldloom · M5`；`/worldloom/assets/stone.png`（16,738 B，image/png）、`/worldloom/tower-floor-01.world.json`（19,287 B，application/json）均 200；Edge 打开线上页，纹理与阴影显示正常，DevTools 控制台无错误（仅 16 条“可改进”提示折叠）；截图 `docs/reviews/assets/m5-live-github-pages.webp`。
+- 说明：当前网络首次打开 Pages 冷缓存约有数秒“正在载入世界…”阶段（实测超过 9 秒，之后正常显示，刷新后更快）；若长时间停在载入中，可刷新一次。后续 `main` 每次 push 都会自动跑测试并重新部署。
+- 本轮结果：已推送提交 `36f3f90`、`0320705`、`15d00f6` 及本记录提交；远端 `origin` 指向 GitHub；工作树干净；Edge 当前停在线上页面。
