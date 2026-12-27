@@ -1,4 +1,5 @@
 export type Vec = [number, number, number]
+export type Interaction = { prompt: string, range: number, color: Vec }
 export type Entity = {
   id: string
   name?: string
@@ -8,6 +9,7 @@ export type Entity = {
   scale: Vec
   color: Vec
   material: { pattern: 'none' | 'grid' | 'checker', patternScale: number }
+  interaction?: Interaction
 }
 type Light = { color: Vec, intensity: number }
 export type World = {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Worldloom · M2</title>
+<title>Worldloom · M3</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/src/app/hud.css">
 <link rel="stylesheet" href="/src/editor/editor.css">
@@ -12,15 +12,19 @@
 <canvas id="world"></canvas>
 <main id="hud-root">
   <header><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="#ffce88" stroke-width="2"><path d="M16 2 30 10 16 18 2 10Z M2 17 16 25 30 17 M2 24 16 32 30 24 M16 2V18"/></svg>
-  <div>Worldloom · M2<strong id="world-name"></strong></div></header>
+  <div>Worldloom · M3<strong id="world-name"></strong></div></header>
   <aside id="status-message">正在载入世界…</aside>
   <section id="error-panel" hidden><b>世界加载失败</b><pre></pre><button>重新加载</button></section>
   <footer><span id="lock">点击画面开始</span>
     <span><kbd>WASD</kbd> 移动</span><span><kbd>Q / E</kbd> 升降</span>
     <span><kbd>Shift</kbd> 加速</span><span><kbd>R</kbd> 重置</span><span><kbd>Esc</kbd> 释放</span>
+    <span id="play-hints" hidden><kbd>Space</kbd> 跳跃 <kbd>E</kbd> 交互</span>
   </footer>
 </main>
+<div id="crosshair" hidden></div>
+<div id="interact-prompt" hidden role="status"></div>
 <button id="btn-edit-mode" hidden>编辑世界</button>
+<button id="btn-play-mode" hidden>开始游玩</button>
 <div id="hot-reload-notice" hidden role="status">磁盘世界文件已更新；当前有未导出修改，已暂停自动载入
   <button id="btn-reload-disk">载入磁盘版本（丢弃修改）</button>
 </div>

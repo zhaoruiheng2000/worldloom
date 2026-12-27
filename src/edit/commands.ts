@@ -31,6 +31,7 @@ export function apply(world: World, cmd: WorldCommand): Result {
     case 'entity.setColor':
     case 'entity.setMaterial':
     case 'entity.setName':
+    case 'entity.setInteraction':
       break
     default:
       return failure('未知命令类型', 'SEMANTIC_ERROR')
@@ -67,6 +68,11 @@ export function apply(world: World, cmd: WorldCommand): Result {
       if (cmd.name === null) delete entity.name
       else if (cmd.name === undefined) return invalid('请提供名称或 null')
       else entity.name = cmd.name
+      break
+    case 'entity.setInteraction':
+      if (cmd.interaction === null) delete entity.interaction
+      else if (cmd.interaction === undefined) return invalid('请提供 interaction 对象或 null')
+      else entity.interaction = cmd.interaction
   }
   return validate(draft)
 }

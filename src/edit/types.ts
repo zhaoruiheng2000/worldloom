@@ -1,4 +1,4 @@
-import type { World, WorldError, Vec } from '../world/types'
+import type { World, WorldError, Vec, Interaction } from '../world/types'
 
 export type Material = World['entities'][number]['material']
 export type EntityInit = {
@@ -19,6 +19,7 @@ export type WorldCommand =
   | { type: 'entity.setColor'; id: string; color: Vec }
   | { type: 'entity.setMaterial'; id: string; material: Material }
   | { type: 'entity.setName'; id: string; name: string | null }
+  | { type: 'entity.setInteraction'; id: string; interaction: Interaction | null }
   | { type: 'meta.setName'; name: string }
 
 export type Outcome =

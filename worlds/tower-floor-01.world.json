@@ -164,7 +164,7 @@
     {"id":"halo-15","primitive":"box","position":[2.4526553900906882,6.197840624683811,-5.32],"scale":[0.48,0.11,0.12],"color":[0.99,0.62,0.19],"rotationDegrees":[0,0,-74.11764705882354]},
     {"id":"arch-16","primitive":"box","position":[2.9872025288851036,5.7768050783899065,-6],"scale":[0.6,1,1.25],"color":[0.13,0.25,0.36],"rotationDegrees":[0,0,-84.70588235294117]},
     {"id":"halo-16","primitive":"box","position":[2.5391221495523375,5.735284316631421,-5.32],"scale":[0.48,0.11,0.12],"color":[0.99,0.62,0.19],"rotationDegrees":[0,0,-84.70588235294117]},
-    {"id":"heart","primitive":"box","position":[0,5,-6],"scale":[1.45,1.45,1.45],"color":[0.1,0.57,0.6],"rotationDegrees":[0,25,45]},
+    {"id":"heart","primitive":"box","position":[0,5,-6],"scale":[1.45,1.45,1.45],"color":[0.1,0.57,0.6],"rotationDegrees":[0,25,45],"interaction":{"prompt":"点亮金心","range":5,"color":[1,0.72,0.18]}},
     {"id":"altar","primitive":"cylinder","position":[0,1.8,-6],"scale":[3,0.52,3],"color":[0.13,0.25,0.36]},
     {"id":"altar-gold","primitive":"cylinder","position":[0,2.11,-6],"scale":[2.6,0.1,2.6],"color":[0.99,0.62,0.19]},
     {"id":"isle-0","primitive":"box","position":[-18,4,-16],"scale":[4,4,4],"color":[0.13,0.25,0.36],"rotationDegrees":[35,45,0]},

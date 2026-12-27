@@ -25,3 +25,4 @@
 - **review(m1b)：** 技术评审通过（无 P0；P1 已修复），记录见 `docs/reviews/M1b-review-2026-12-27.md`（含 4 张实测截图）；待制作人验收。
 - **accept(m1)：** 制作人验收通过（2026-12-27）。
 - **feat(m2b)** 编辑模式新增「AI 协作」面板：用自带 AI 复制修改/新建提示词、粘贴 `worldloom.ai-plan` 或完整 `.world.json`、解析预览、批量应用（一步撤销）、整份替换警告与清空历史；预览随世界变化失效；不联网、不存 Key。HUD 标题更新为 M2。
+- **feat(m3)** 游玩模式（第一人称步行、重力、AABB 碰撞、奔跑、跳跃、台阶自动抬升、坠落重生、出生点自动寻找可站立表面）；可交互实体（可选 `interaction` 字段、`entity.setInteraction` 命令、AI 提示词/协议同步、按 E 经 WorldStore 点亮心形）；新增 `src/play/` 纯逻辑与 17 项测试；HUD 标题 M3。

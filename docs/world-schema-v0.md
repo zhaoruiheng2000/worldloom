@@ -55,7 +55,7 @@
 ### 2.7 `entities`
 
 - 数组，长度 1..500。
-- 每个元素是对象，允许键：`id`、`name`、`primitive`、`position`、`rotationDegrees`、`scale`、`color`、`material`。
+- 每个元素是对象，允许键：`id`、`name`、`primitive`、`position`、`rotationDegrees`、`scale`、`color`、`material`、`interaction`。
 
 | 字段 | 必填 | 类型/范围 | 默认值 | 说明 |
 |---|---|---|---|---|
@@ -67,10 +67,17 @@
 | `scale` | 否 | vec3，各分量 0 < x ≤ 1000 | `[1, 1, 1]` | 局部缩放 |
 | `color` | 是 | 颜色 | — | 基础色（sRGB） |
 | `material` | 否 | 对象，允许键见下 | `{ pattern: "none", patternScale: 1 }` | |
+| `interaction` | 否 | 对象，允许键见下 | 无（不注入默认值） | M3 可交互对象（可选字段） |
 
 `material` 对象允许键：
 - `pattern`：`"none"` \| `"checker"` \| `"grid"`，默认 `"none"`。
 - `patternScale`：数字，0.05 ≤ x ≤ 100，默认 `1`（局部空间单元尺寸，米）。
+
+`interaction` 对象（可选；存在时该实体可被玩家在游玩模式中交互）允许键：
+- `prompt`：必填，字符串 1..40 字，交互提示语（HUD 显示为 `按 E：<prompt>`）。
+- `range`：必填，数字 0.5 ≤ x ≤ 20，玩家身体中心到实体世界 AABB 最近点的有效距离（米）。
+- `color`：必填，颜色；玩家按 E 触发时将实体颜色变为该颜色（经 WorldStore 的 `entity.setColor` 命令，可撤销）。
+- 三个键都必填，未知键报错；字段缺失则不产生 `interaction` 字段（**不要**为无交互实体注入默认 interaction）。
 
 ## 3. 单位几何体
 

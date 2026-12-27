@@ -59,6 +59,16 @@ export function describeCommand(command: unknown): string {
         const { pattern, patternScale } = c.material as Record<string, unknown>
         return prefix + `材质为 ${pattern}（单元尺寸 ${patternScale}）`
       }
+      case 'entity.setInteraction': {
+        if (c.interaction === null) return '清除实体 ' + id + ' 的交互'
+        const it = c.interaction as Record<string, unknown> | undefined
+        if (!it || typeof it !== 'object' || Array.isArray(it)) return invalid
+        if (Object.keys(it).some(k => !['prompt','range','color'].includes(k))) return invalid
+        if (typeof it.prompt !== 'string' || !it.prompt || [...it.prompt].length > 40) return invalid
+        if (typeof it.range !== 'number' || !Number.isFinite(it.range) || it.range < 0.5 || it.range > 20) return invalid
+        if (!vector(it.color, 0, 1)) return invalid
+        return prefix + `交互「${it.prompt}」（范围 ${it.range}，激活颜色 [${it.color}]）`
+      }
       case 'entity.setTransform': {
         const fields = transform(c)
         return fields ? prefix + '变换 ' + fields : invalid

@@ -36,11 +36,14 @@ M2a 提供纯函数和 WorldStore 接口，M2b 起在编辑模式的「AI 协作
 | entity.setColor | id、color。 |
 | entity.setMaterial | id、material，必须同时提供 pattern 与 patternScale。 |
 | entity.setName | id、name，最多 80 字的字符串，或 null 清除名称。 |
+| entity.setInteraction | id、interaction：`{prompt（1..40 字）, range（0.5..20）, color（颜色）}`，或 null 清除交互。 |
 | meta.setName | name，1..80 字的世界名称字符串。 |
 
 每步须保留 1..500 个实体。新增 id 必须唯一，匹配 `^[a-z][a-z0-9_-]{0,63}$`。修改或删除须引用该步已存在的 id。不要添加表外字段。世界及其嵌套对象拒绝未知字段。
 
 primitive 取 box、plane 或 cylinder。颜色为三个 0..1 的 sRGB 分量。右手系，+Y 向上，单位米。位置各分量 -10000..10000，旋转用度，均默认 [0,0,0]。缩放各分量大于 0 且不超过 1000，默认 [1,1,1]。新增时材质字段可省，pattern 取 none（默认）、grid 或 checker，patternScale 为 0.05..100，默认 1。
+
+实体可选 `interaction` 对象（M3）：仅含 `prompt`（1..40 字字符串）、`range`（0.5..20 米）、`color`（颜色）；均必填，缺失则无交互。存在于实体 JSON 中，也会出现在修改提示词的世界摘要里。
 
 ### 完整世界
 

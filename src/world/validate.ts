@@ -63,6 +63,9 @@ export function validate(value: unknown): Result {
       pattern: optional(choice('checker','grid','none'),'none'),
       patternScale: optional(number(.05,100),1),
     })(v,p),
+    interaction: optional(record({
+      prompt: string(40,1), range: number(.5,20), color,
+    })),
   })
   const root = record({
     schemaVersion: (v,p) => v === 0 ? v : error(p,'仅支持整数版本 0'),
