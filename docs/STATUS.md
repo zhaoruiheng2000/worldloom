@@ -1,11 +1,11 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 16:02（Asia/Shanghai）· 更新人：DeepSeek
+> 最后更新：2026-12-27 16:12（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
 - **M1「可编辑内核 + 最小编辑器」** — 规格：`docs/SPEC-m1.md`
-  - 状态：**M1a、M1b 均通过技术评审（M1b 含 P1 修复 `8aae392`），待制作人验收**；评审见 `docs/reviews/M1a-review-2026-12-27.md`、`docs/reviews/M1b-review-2026-12-27.md`
+  - 状态：**已通过制作人验收（2026-12-27）**；技术评审见 `docs/reviews/M1a-review-2026-12-27.md`、`docs/reviews/M1b-review-2026-12-27.md`
   - 实现：Codex（本地 CLI `codex exec`，GPT-6.3 Astra，低推理档位），由 DeepSeek 驱动与评审
 - **M0「第一帧」** — 已通过制作人验收（2026-12-27，制作人确认环顾正常）；规格 `docs/SPEC-v0.0.1.md`；评审见 `docs/reviews/M0-review-2026-12-27.md`
 
@@ -29,14 +29,15 @@
 - [x] M1a 评审通过（DeepSeek：typecheck / 61 项测试 / build / Edge 回归 M0 全部通过）
 - [x] M1b 实现（Codex `95cb269`）：编辑模式、点选高亮、属性面板、增删、撤销重做、导入导出、冲突保护、拾取单测
 - [x] M1b 评审通过（DeepSeek：typecheck / 72 项测试 / build / Edge 实点 B7；发现 P1 导出缺陷 → Codex `8aae392` 修复 → 评审人延迟保存复验通过）
+- [x] M1 制作人验收通过（2026-12-27）
 
-## 待制作人验收
+## 待制作人决策
 
-- **M1（M1a + M1b）**：请制作人按 `docs/SPEC-m1.md` Part B B7 清单在浏览器里复验（页面已开在 `http://localhost:5173/`）；重点补验真实鼠标手感、帧率。
+- 下一步选公开部署（GitHub 仓库 / Pages）还是直接进入 M2「AI 生成层」；或按 `docs/ARCHITECTURE.md` 的停止/复评条件先做稳定化。
 
 ## 下一步（建议）
 
-1. 制作人验收 M1；验收通过后由制作人决定：先做公开部署（GitHub 仓库 / Pages），或直接进入 M2「AI 生成层」（必须复用同一 WorldStore 命令层，AI 只产出命令/合法世界文件）。
+1. M1 已验收。由制作人决定：先做公开部署（GitHub 仓库 / Pages），或进入 M2「AI 生成层」（必须复用同一 WorldStore 命令层，AI 只产出命令/合法世界文件）。
 2. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验。
 3. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
 
