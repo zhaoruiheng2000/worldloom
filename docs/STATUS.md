@@ -1,11 +1,13 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 16:32（Asia/Shanghai）· 更新人：DeepSeek
+> 最后更新：2026-12-27 16:57（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
+- **M3「行为 / 可玩层」** — 规格：`docs/SPEC-m3.md`
+  - 状态：**进行中（DeepSeek 直接实现，不动用 GPT / Codex 额度）**：M3a 游玩模式（步行/重力/碰撞/跳跃/台阶/坠落重生）+ M3b 可交互对象（可选 `interaction` 字段、`entity.setInteraction` 命令、AI 协议同步、游玩按 E 交互）
 - **M2「AI 生成层」** — 规格：`docs/SPEC-m2.md`
-  - 状态：**M2a（`0a90f12`）与 M2b（`cde170a`）均通过技术评审，待制作人验收**；评审见 `docs/reviews/M2a-review-2026-12-27.md`、`docs/reviews/M2b-review-2026-12-27.md`
+  - 状态：**已通过制作人验收（2026-12-27）**；评审见 `docs/reviews/M2a-review-2026-12-27.md`、`docs/reviews/M2b-review-2026-12-27.md`
   - 实现：Codex（本地 CLI `codex exec`，GPT-6.3 Astra，低推理档位），由 DeepSeek 驱动与评审
 - **M1「可编辑内核 + 最小编辑器」** — 规格：`docs/SPEC-m1.md`
   - 状态：**已通过制作人验收（2026-12-27）**；技术评审见 `docs/reviews/M1a-review-2026-12-27.md`、`docs/reviews/M1b-review-2026-12-27.md`
@@ -37,16 +39,17 @@
 - [x] M2a 评审通过（DeepSeek：typecheck / 106 项测试 / build / 纯逻辑与安全边界检查全部通过）
 - [x] M2b 实现（Codex 编码与自测，评审人补完文档并提交 `cde170a`）：AI 协作面板、复制提示词、解析预览、批量应用/一步撤销、整份世界替换警告、过期预览失效、HUD 标题 M2
 - [x] M2b 评审通过（DeepSeek：typecheck / 106 项测试 / build / Edge 实测复制、预览、应用撤销、错误、过期预览、整份替换、preview；无 P0/P1）
+- [x] M2 制作人验收通过（2026-12-27）
 
-## 待制作人验收
+## 进行中
 
-- **M2（M2a + M2b）**：请制作人按 `docs/SPEC-m2.md` Part B B4 清单验收（页面已开在 `http://localhost:5173/`；编辑模式右侧往下滚动到「AI 协作」）。
+- **M3**（DeepSeek 直接实现，零 GPT 额度）：`docs/SPEC-m3.md` Part A 游玩模式 + Part B 可交互对象；随后进行自测、Edge 实测、文档与提交。
 
 ## 下一步（建议）
 
-1. 制作人验收 M2（建议用常用 ChatGPT/DeepSeek 真实走一遍：填需求 → 复制修改提示词 → 粘贴给 AI → 把返回 JSON 粘回 → 解析预览 → 应用 → 撤销）。
-2. 验收通过后由制作人决定：先做公开部署（GitHub 仓库 / Pages）或按路线进入 M3「行为 / 可玩层」。
-3. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验；提示词数值精度精简、AI 面板错误与编辑错误区联动。
+1. M3 完成后由 DeepSeek 自测（纯逻辑单测 + Edge 实测：步行/碰撞/跳跃/台阶/坠落重生/按 E 点亮金心/编辑器与 AI 回归）并交制作人验收。
+2. 制作人验收 M3 后决定：公网部署（GitHub 仓库 / Pages）或按路线进入 M4「资产 / 表现层」。
+3. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验；提示词数值精度精简、AI 面板错误联动；编辑器中 interaction 的可视化编辑（目前用 JSON / AI 指令）。
 4. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
 
 ## 阻塞与风险
