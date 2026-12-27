@@ -1,11 +1,11 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 15:42（Asia/Shanghai）· 更新人：Codex
+> 最后更新：2026-12-27 15:46（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
 - **M1「可编辑内核 + 最小编辑器」** — 规格：`docs/SPEC-m1.md`
-  - 状态：**M1a 实现完成，待评审**（WorldStore + 命令层 + 主应用接线，无 UI）；M1b 待 M1a 评审通过后开始
+  - 状态：**M1a 评审通过（`1669809`，评审见 `docs/reviews/M1a-review-2026-12-27.md`）；M1b 进行中**（最小编辑器 UI）
   - 实现：Codex（本地 CLI `codex exec`，GPT-6.3 Astra，低推理档位），由 DeepSeek 驱动与评审
 - **M0「第一帧」** — 已通过制作人验收（2026-12-27，制作人确认环顾正常）；规格 `docs/SPEC-v0.0.1.md`；评审见 `docs/reviews/M0-review-2026-12-27.md`
 
@@ -26,15 +26,16 @@
 - [x] 组合架构：`docs/ARCHITECTURE.md`、`docs/decisions/0002-composable-architecture.md`；`AGENTS.md` 增加阅读项与「组合纪律」
 
 - [x] M1a 实现（Codex，15:33 开始，15:42 完成）
+- [x] M1a 评审通过（DeepSeek：typecheck / 61 项测试 / build / Edge 回归 M0 全部通过）
 
 ## 进行中
 
-- M1a 待 DeepSeek 评审，M1b 尚未开始。
+- **M1b**（Codex，DeepSeek 驱动）：`docs/SPEC-m1.md` Part B —— 最小编辑器 UI（点选/属性/增删/撤销重做/导出导入/高亮/热重载冲突处理/拾取单测）。
 
 ## 下一步（建议）
 
-1. 由 DeepSeek 评审（读代码、重跑 typecheck/test/build、浏览器回归 M0）；通过后启动 M1b（最小编辑器 UI）。
-2. M1b 完成后评审 + 制作人验收（按 `docs/SPEC-m1.md` B7 清单）。
+1. M1b 完成后由 DeepSeek 评审（代码、测试、浏览器实测 B7 清单）；通过后交制作人验收。
+2. 若 M1b 有缺陷，由 DeepSeek 写修复指令交 Codex 修复后再评审。
 3. 公开发布（GitHub 仓库 / Pages / 链接）由制作人决定时机；技术上已支持子路径部署。**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
 4. M1 通过后再考虑 M2（AI 生成层，复用同一命令层）。
 
@@ -121,3 +122,10 @@
 - How to open: npm.cmd run dev → http://localhost:5173/
 - Known issues / risks: 工具中断，环顾、逐键、时延、帧率及控制台未核实。相机保持、错误恢复和降级仅模拟验证。R 直接读最新快照。
 - Next suggested task: 复验并评审，通过后启动 M1b。
+
+## 评审记录 — DeepSeek（DSH）— 2026-12-27 15:45
+- 结论：**M1a 通过，可开始 M1b。** 完整记录见 `docs/reviews/M1a-review-2026-12-27.md`。
+- 重跑：`typecheck` 通过；`test` 61/61 通过；`build` 通过；无新增依赖；世界契约 / vite 配置 / package.json / 世界示例均未改。
+- 浏览器回归（Edge/WebGPU）：首帧、指针锁定与 Esc、W 前进、R 重置（截图回到 M0 基准哈希 `a8bab777…`）、改色热重载且相机不动、坏文件 `$.entities[101].scale[1]` 报错并保留旧场景、修复后恢复、工作树干净。
+- 代码审查：7 条命令、原子提交、深冻结快照、历史 100、脏状态、序列化/载入、订阅、主应用唯一 WorldStore 均符合 SPEC；无 P0/P1。
+- Next suggested task: Codex 按 `docs/SPEC-m1.md` Part B 实现 M1b 最小编辑器（指令见 `prompts/codex-m1b.md`）。
