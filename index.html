@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Worldloom · M0</title>
+<title>Worldloom · M1</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/src/app/hud.css">
+<link rel="stylesheet" href="/src/editor/editor.css">
 </head>
 <body>
 <canvas id="world"></canvas>
 <main id="hud-root">
   <header><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="#ffce88" stroke-width="2"><path d="M16 2 30 10 16 18 2 10Z M2 17 16 25 30 17 M2 24 16 32 30 24 M16 2V18"/></svg>
-  <div>Worldloom · M0<strong id="world-name"></strong></div></header>
+  <div>Worldloom · M1<strong id="world-name"></strong></div></header>
   <aside id="status-message">正在载入世界…</aside>
   <section id="error-panel" hidden><b>世界加载失败</b><pre></pre><button>重新加载</button></section>
   <footer><span id="lock">点击画面开始</span>
@@ -19,6 +20,38 @@
     <span><kbd>Shift</kbd> 加速</span><span><kbd>R</kbd> 重置</span><span><kbd>Esc</kbd> 释放</span>
   </footer>
 </main>
+<button id="btn-edit-mode" hidden>编辑世界</button>
+<div id="hot-reload-notice" hidden role="status">磁盘世界文件已更新；当前有未导出修改，已暂停自动载入
+  <button id="btn-reload-disk">载入磁盘版本（丢弃修改）</button>
+</div>
+<div id="editor-panel" hidden>
+  <div id="editor-head"><b>编辑世界</b><span id="dirty-indicator"></span></div>
+  <div class="tools">
+    <button id="btn-undo">撤销</button><button id="btn-redo">重做</button>
+    <button id="btn-export" title="导出 .world.json">导出</button>
+    <button id="btn-import">导入</button>
+    <input hidden type="file" id="file-import" accept=".json,.world.json">
+  </div>
+  <pre role="alert" id="editor-errors" hidden></pre>
+  <label>世界名<input id="meta-name" data-field="meta.name"></label>
+  <h3>实体 <span id="entity-count"></span></h3>
+  <div id="entity-list"></div>
+  <div class="tools">
+    <button id="btn-add-box">添加方块</button><button id="btn-add-plane">添加平面</button>
+    <button id="btn-add-cylinder">添加圆柱</button>
+  </div>
+  <div id="inspector" hidden>
+    <h3 id="identity"></h3>
+    <label>名称<input data-field="name"></label>
+    <div class="vector">位置<label>X<input data-field="position.0" type="number" step="any"></label><label>Y<input data-field="position.1" type="number" step="any"></label><label>Z<input data-field="position.2" type="number" step="any"></label></div>
+    <div class="vector">旋转°<label>X<input data-field="rotationDegrees.0" type="number" step="any"></label><label>Y<input data-field="rotationDegrees.1" type="number" step="any"></label><label>Z<input data-field="rotationDegrees.2" type="number" step="any"></label></div>
+    <div class="vector">缩放<label>X<input data-field="scale.0" type="number" step="any"></label><label>Y<input data-field="scale.1" type="number" step="any"></label><label>Z<input data-field="scale.2" type="number" step="any"></label></div>
+    <div class="vector">颜色<label>R<input data-field="color.0" type="number" step="any"></label><label>G<input data-field="color.1" type="number" step="any"></label><label>B<input data-field="color.2" type="number" step="any"></label></div>
+    <label>图案<select data-field="pattern"><option>none</option><option>checker</option><option>grid</option></select></label>
+    <label>图案尺寸<input data-field="patternScale" type="number" step="any"></label>
+    <button id="btn-delete">删除实体</button>
+  </div>
+</div>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

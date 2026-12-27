@@ -72,3 +72,38 @@ test('WebGPU startup rejection displays guidance', async () => {
   await import('../src/main')
   await vi.waitFor(() => expect(element('#status-message').textContent).toContain('无法启动 WebGPU'))
 })
+
+test('disk conflict stays paused after undo and failed reload until explicit success', async () => {
+  const element = host()
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  const edit = await import('../src/edit')
+  const create = vi.spyOn(edit, 'createWorldStore')
+  let file = JSON.stringify(source)
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(file)))
+  await import('../src/main')
+  await vi.waitFor(() => expect(create).toHaveBeenCalledOnce())
+  const store = create.mock.results[0].value as import('../src/edit').WorldStore
+  const poll = vi.mocked(window.setInterval).mock.calls[0][0]
+  async function change(text: string) {
+    file = text
+    if (typeof poll !== 'function') throw Error('missing poll')
+    poll()
+    await new Promise(resolve => setTimeout(resolve, 0))
+  }
+  const notice = element('#hot-reload-notice')
+  const load = element('#btn-reload-disk')
+  store.dispatch({ type: 'meta.setName', name: '编辑中' })
+  await change('{')
+  expect(notice.hidden).toBe(false)
+  expect(store.getSnapshot().meta.name).toBe('编辑中')
+  load.onclick()
+  expect(notice.hidden).toBe(false)
+  expect(store.undo()).toBe(true)
+  expect(store.isDirty()).toBe(false)
+  await change(JSON.stringify({ ...source, meta: { name: '最新磁盘' } }))
+  expect(store.getSnapshot().meta.name).toBe(source.meta.name)
+  load.onclick()
+  expect(store.getSnapshot().meta.name).toBe('最新磁盘')
+  expect(notice.hidden).toBe(true)
+  expect(store.canRedo()).toBe(false)
+})

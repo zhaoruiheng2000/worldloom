@@ -4,6 +4,8 @@
 
 ## 2026-12-27
 
+- **M1b** 在主应用接入编辑模式、拾取高亮、属性与增删、撤销重做、导入导出和磁盘冲突保护，新增 11 项测试。
+
 - **docs：** 建立 AI 协作地基（`AGENTS.md`、`docs/WORKFLOW.md`、`docs/STATUS.md`）与 M0 规格（`docs/SPEC-v0.0.1.md`、`docs/world-schema-v0.md`）。
 - **docs：** 完成领域调研 `docs/research/ai-world-engine-landscape.md`，确定「浏览器优先的 WebGPU 世界运行时」为第一颗螺丝（ADR 0001）。
 - **docs：** 写入 Codex 启动指令 `prompts/codex-kickoff.md`。

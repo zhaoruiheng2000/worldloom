@@ -1,5 +1,5 @@
 import {init} from './gpu'
-import {vertices,stride,linear} from './mesh'
+import {vertices,stride,linear,meshes} from './mesh'
 import {normalize,perspective,lookAt,mul} from './math'
 import type {World} from '../world/types'
 import code from './shaders/world.wgsl?raw'
@@ -31,7 +31,16 @@ export async function renderer(canvas:HTMLCanvasElement) {
     entries:[{binding:0,resource:{buffer:uniform}}]})
   let buffer:GPUBuffer, depth:GPUTexture, count=0
 
+  const ranges = new Map<string, [number, number]>()
   function replace(world:World) {
+    // Use spare uniform components for the selected vertex interval [start, end).
+    ranges.clear()
+    let start = 0
+    for (const entity of world.entities) {
+      const end = start + meshes[entity.primitive].length
+      ranges.set(entity.id, [start, end])
+      start = end
+    }
     const data = vertices(world.entities)
     const next = device.createBuffer({size:data.byteLength,usage:GPUBufferUsage.VERTEX|GPUBufferUsage.COPY_DST})
     device.queue.writeBuffer(next,0,data)
@@ -44,9 +53,12 @@ export async function renderer(canvas:HTMLCanvasElement) {
       ...normalize(sun.direction),0,...linear(world.fog?.color ?? [0,0,0]),world.fog?.density ?? 0],20)
   }
 
-  function draw(c:World['camera']) {
-    const ratio=Math.min(devicePixelRatio,2,device.limits.maxTextureDimension2D/Math.max(innerWidth,innerHeight))
-    const width=Math.max(1,Math.round(innerWidth*ratio)),height=Math.max(1,Math.round(innerHeight*ratio))
+  function draw(c:World['camera'], selectedId?: string) {
+    const range = selectedId && ranges.get(selectedId)
+    frame[23] = range ? range[0] : 0
+    frame[27] = range ? range[1] : 0
+    const ratio=Math.min(devicePixelRatio,2,device.limits.maxTextureDimension2D/Math.max(canvas.clientWidth,canvas.clientHeight))
+    const width=Math.max(1,Math.round(canvas.clientWidth*ratio)),height=Math.max(1,Math.round(canvas.clientHeight*ratio))
     if(!depth || width!==canvas.width || height!==canvas.height) {
       canvas.width=width
       canvas.height=height

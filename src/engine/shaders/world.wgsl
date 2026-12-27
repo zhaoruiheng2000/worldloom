@@ -30,11 +30,13 @@ struct Out {
   @location(0) color: vec3f,
   @location(1) world: vec3f,
   @location(2) normal: vec3f,
+  @location(4) selected: f32,
   @location(3) pattern: vec3f,
 }
-@vertex fn scene(@location(0) p:vec3f,@location(1) c:vec3f,
+@vertex fn scene(@builtin(vertex_index) index:u32,@location(0) p:vec3f,@location(1) c:vec3f,
                  @location(2) n:vec3f,@location(3) pattern:vec3f) -> Out {
-  return Out(frame.vp*vec4f(p,1),c,p,n,pattern);
+  let selected = f32(index) >= frame.top.w && f32(index) < frame.bottom.w;
+  return Out(frame.vp*vec4f(p,1),c,p,n,select(0.0,1.0,selected),pattern);
 }
 @fragment fn shade(i:Out) -> @location(0) vec4f {
   let uv = i.pattern.xy;
@@ -50,5 +52,6 @@ struct Out {
   let diffuse = max(dot(normalize(i.normal),-frame.direction.xyz),0.0);
   let light = frame.ambient.rgb*frame.ambient.w + frame.sun.rgb*frame.sun.w*diffuse;
   let d = frame.fog.w*distance(i.world,frame.eye.xyz);
-  return srgb(mix(i.color*tint*light,frame.fog.rgb,1.0-exp(-d*d)));
+  let color = srgb(mix(i.color*tint*light,frame.fog.rgb,1.0-exp(-d*d)));
+  return mix(color,vec4f(0.05,1.0,0.85,1.0),0.55*i.selected);
 }
