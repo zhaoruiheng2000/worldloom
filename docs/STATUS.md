@@ -1,11 +1,11 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 15:45（Asia/Shanghai）· 更新人：DeepSeek
+> 最后更新：2026-12-27 15:42（Asia/Shanghai）· 更新人：Codex
 
 ## 当前里程碑
 
 - **M1「可编辑内核 + 最小编辑器」** — 规格：`docs/SPEC-m1.md`
-  - 状态：**M1a 进行中**（WorldStore + 命令层 + 主应用接线，无 UI）；M1b 待 M1a 评审通过后开始
+  - 状态：**M1a 实现完成，待评审**（WorldStore + 命令层 + 主应用接线，无 UI）；M1b 待 M1a 评审通过后开始
   - 实现：Codex（本地 CLI `codex exec`，GPT-6.3 Astra，低推理档位），由 DeepSeek 驱动与评审
 - **M0「第一帧」** — 已通过制作人验收（2026-12-27，制作人确认环顾正常）；规格 `docs/SPEC-v0.0.1.md`；评审见 `docs/reviews/M0-review-2026-12-27.md`
 
@@ -25,13 +25,15 @@
 - [x] P2：`vite.config.ts` 增加 `base: './'`；构建产物通过 `/worldloom/` 子路径静态站实测渲染正常（同时新增 `.gitattributes` 统一 LF 行尾）
 - [x] 组合架构：`docs/ARCHITECTURE.md`、`docs/decisions/0002-composable-architecture.md`；`AGENTS.md` 增加阅读项与「组合纪律」
 
+- [x] M1a 实现（Codex，15:33 开始，15:42 完成）
+
 ## 进行中
 
-- **M1a**（Codex，DeepSeek 驱动）：`docs/SPEC-m1.md` Part A —— WorldStore、命令层、测试、主应用接入。
+- M1a 待 DeepSeek 评审，M1b 尚未开始。
 
 ## 下一步（建议）
 
-1. M1a 完成后由 DeepSeek 评审（读代码、重跑 typecheck/test/build、浏览器回归 M0）；通过后启动 M1b（最小编辑器 UI）。
+1. 由 DeepSeek 评审（读代码、重跑 typecheck/test/build、浏览器回归 M0）；通过后启动 M1b（最小编辑器 UI）。
 2. M1b 完成后评审 + 制作人验收（按 `docs/SPEC-m1.md` B7 清单）。
 3. 公开发布（GitHub 仓库 / Pages / 链接）由制作人决定时机；技术上已支持子路径部署。**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
 4. M1 通过后再考虑 M2（AI 生成层，复用同一命令层）。
@@ -48,7 +50,6 @@
 
 - 真实鼠标环顾已由制作人确认正常；帧率、无 WebGPU 降级、控制台未捕获异常抓取仍未验证。
 - 采用 Vite publicDir 并忽略 worlds 的 HMR，静态几何在换世界时合批。按契约将规格中的版本错误归为 SCHEMA_ERROR，契约未改。
-- M1 方向待制作人确认；`docs/ARCHITECTURE.md` 中的 M1 命令集为最小提议，规格阶段可调整。
 - 远程仓库、演示部署尚未建立。
 
 ## Handoff — DeepSeek（DSH）— 2026-12-27 15:00
@@ -93,3 +94,30 @@
 - How to open: `http://localhost:5173/`（dev 服务器仍在运行）。
 - Known issues / risks: 未在官方源做全新 `npm ci`；P2 格式化未做；M1 方向待制作人确认；仓库未设远程。
 - Next suggested task: 制作人确认 M1 方向 → 评审写 `docs/SPEC-m1.md` → 交实现 AI（Codex 或任一模型）按规格实现 M1a/M1b。
+
+## M1a 验证明细
+
+- [x] A2 接口与规格一致，edit 只依赖 world，主应用持有唯一 Store。
+- [x] A5.1 追加、默认值、最小空闲编号、指定与重复 id、越界及 500 上限。
+- [x] A5.2 删除、部分变换、颜色、材质、实体及世界名称，含非法字段与未知实体。
+- [x] A5.3 多步历史、100 步上限、分支、原子失败、版本与通知。
+- [x] A5.4 合法载入清空历史，语法、字节上限和契约错误保留状态。
+- [x] A5.5 稳定序列化、换行、往返、保存与撤销回基线。
+- [x] A5.6 快照递归冻结、引用稳定、调用方数据隔离。
+- [x] A5.7 同步订阅、失败静默、退订。
+- [x] A5.8 七种命令 JSON 回放一致。
+- [x] A5.9 原 32 项未改，新增 29 项。
+- [x] M0.1–2 Edge 开发版、预览版首帧与 HUD，几何、渐变、明暗、远雾、遮挡可见。沿用已装依赖。
+- [ ] M0.3–4 锁定和 Esc 提示已实测，未确认实际转头、逐键移动和加速。R 读取最新快照经模拟测试。
+- [ ] M0.5–6 Edge 磁盘改色生效，未精测时延。工具中断，保持视角、非法文件保留旧场景及修复、首次失败重试仅经模拟集成测试。示例已恢复。
+- [x] M0.7–8 preview 实测，构建 JS 无 setInterval，类型检查和测试通过。
+- [ ] M0.9 未查控制台或帧率。无 WebGPU 提示仅模拟验证。
+- [x] M0.10 常见密钥扫描未命中，无新增依赖、外部请求或素材，Vite、契约与世界路径未变。
+
+## Handoff — Codex — 2026-12-27 15:42
+- Task: M1a 完成，待评审。
+- Changed: WorldStore 独管世界，七条命令、冻结快照、历史与保存接入主应用，UI 未改。
+- Verified: npm.cmd run typecheck、test（61/61）、build 通过。Edge 首帧、HUD、锁定、Esc、改色、预览通过。
+- How to open: npm.cmd run dev → http://localhost:5173/
+- Known issues / risks: 工具中断，环顾、逐键、时延、帧率及控制台未核实。相机保持、错误恢复和降级仅模拟验证。R 直接读最新快照。
+- Next suggested task: 复验并评审，通过后启动 M1b。

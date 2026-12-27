@@ -3,21 +3,36 @@ import {Camera} from './engine/camera'
 import {input} from './app/input'
 import {loader} from './app/hot-reload'
 import {ready,report,retry,status} from './app/hud'
-import type {World} from './world/types'
+import {createWorldStore, type WorldStore} from './edit'
+import {parseWorld} from './world/load'
+import type {World, WorldError} from './world/types'
 
 async function start() {
   const canvas=document.querySelector('canvas')!
   const gpu=await renderer(canvas)
-  let source:World['camera']|undefined
+  let store:WorldStore|undefined
   let camera:Camera|undefined
-  const keys=input(canvas,()=>camera,()=>{ if(source) camera=new Camera(source) })
-  const reload=loader(result=>{
-    if(!result.ok) return report(result.errors,!!camera)
-    gpu.replace(result.world)
-    source=result.world.camera
-    camera??=new Camera(source)
-    ready(result.world.meta.name)
+  const keys=input(canvas,()=>camera,()=>{
+    if(store) camera=new Camera(store.getSnapshot().camera)
   })
+  function present(snapshot:Readonly<World>) {
+    gpu.replace(snapshot)
+    camera??=new Camera(snapshot.camera)
+    ready(snapshot.meta.name)
+  }
+  const onError=(errors:WorldError[])=>report(errors,!!store)
+  const reload=loader(text=>{
+    if(store) {
+      const result=store.load(text)
+      if(!result.ok) onError(result.errors)
+      return
+    }
+    const result=parseWorld(text)
+    if(!result.ok) return onError(result.errors)
+    store=createWorldStore(result.world)
+    store.subscribe(present)
+    present(store.getSnapshot())
+  },onError)
   retry.onclick=reload
   await reload()
   let previous=performance.now()

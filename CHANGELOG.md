@@ -13,3 +13,4 @@
 - **accept(m0)：** 制作人验收通过（确认环顾正常）；闭环「世界文件 → 自研 WebGPU 画面 → 可编辑 → 可验证」。
 - **fix(release)：** P1 锁文件下载地址全部由 npmmirror 改回官方 npm 源；P2 Vite `base: './'`，子路径部署（模拟 GitHub Pages `/worldloom/`）实测通过；新增 `.gitattributes` 统一行尾。
 - **docs(arch)：** 新增 `docs/ARCHITECTURE.md` 与 ADR 0002——唯一主干（世界文档 + WorldCore + WorldStore 命令层）+ 可插拔能力层；`AGENTS.md` 增加「组合纪律」。下一颗承重螺丝提议为 M1「可编辑内核 + 最小编辑器」，待制作人确认。
+- **feat(m1a)** 主应用统一由 WorldStore 管理世界，支持七条原子命令、冻结快照、100 步历史、保存基线和序列化往返。新增 27 项核心测试和 2 项运行时集成测试。

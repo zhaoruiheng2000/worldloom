@@ -1,8 +1,7 @@
-import {parseWorld,readWorld} from '../world/load'
-import {failure} from '../world/validate'
-import type {Result} from '../world/types'
+import {readWorld} from '../world/load'
+import type {WorldError} from '../world/types'
 
-export function loader(apply:(result:Result)=>void) {
+export function loader(apply:(text:string)=>void, onError:(errors:WorldError[])=>void) {
   let previous:string|undefined
   let sequence=0, busy=false
   async function refresh(force=false) {
@@ -11,12 +10,12 @@ export function loader(apply:(result:Result)=>void) {
     try {
       const text=await readWorld(sequence++)
       if(force || text!==previous) {
-        apply(parseWorld(text))
+        apply(text)
         previous=text
       }
     } catch(e) {
       previous=undefined
-      apply(failure('读取世界失败，请检查本地文件。'+String(e)))
+      onError([{code:'PARSE_ERROR', path:'$', message:'读取世界失败，请检查本地文件。'+String(e)}])
     } finally {
       busy=false
     }
