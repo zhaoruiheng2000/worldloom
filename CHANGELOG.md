@@ -8,4 +8,4 @@
 - **docs：** 完成领域调研 `docs/research/ai-world-engine-landscape.md`，确定「浏览器优先的 WebGPU 世界运行时」为第一颗螺丝（ADR 0001）。
 - **docs：** 写入 Codex 启动指令 `prompts/codex-kickoff.md`。
 
-> 代码尚未开始：下一步由 Codex 实现 M0。
+- **feat(m0)** 交付「第一帧」自研 WebGPU 渲染、浮空塔示例、飞行相机、严格校验、开发热重载、错误恢复与 32 项测试。规格中的版本错误分类已与原契约对齐。

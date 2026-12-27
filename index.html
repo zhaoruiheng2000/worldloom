@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worldloom · M0</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/app/hud.css">
+</head>
+<body>
+<canvas id="world"></canvas>
+<main id="hud-root">
+  <header><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="#ffce88" stroke-width="2"><path d="M16 2 30 10 16 18 2 10Z M2 17 16 25 30 17 M2 24 16 32 30 24 M16 2V18"/></svg>
+  <div>Worldloom · M0<strong id="world-name"></strong></div></header>
+  <aside id="status-message">正在载入世界…</aside>
+  <section id="error-panel" hidden><b>世界加载失败</b><pre></pre><button>重新加载</button></section>
+  <footer><span id="lock">点击画面开始</span>
+    <span><kbd>WASD</kbd> 移动</span><span><kbd>Q / E</kbd> 升降</span>
+    <span><kbd>Shift</kbd> 加速</span><span><kbd>R</kbd> 重置</span><span><kbd>Esc</kbd> 释放</span>
+  </footer>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

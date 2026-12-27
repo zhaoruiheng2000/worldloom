@@ -1,6 +1,6 @@
 # M0「第一帧」规格 · v0.0.1
 
-> 状态：待实现（Ready for implementation）
+> 状态：已实现，待验收
 > 验收人：制作人（人类）；实现人：由制作人指定的 AI（本轮为 Codex）
 > 规范性契约：`docs/world-schema-v0.md`（两者冲突时以 schema 文件为准，并修正本文件）
 
@@ -85,8 +85,8 @@ worlds/tower-floor-01.world.json
 ## 7. 加载、校验与错误处理
 
 - 解析失败（非法 JSON / 顶层不是对象）→ `PARSE_ERROR`
-- 字段不合法（缺失、类型错、越界、枚举错、未知字段）→ `SCHEMA_ERROR`，带字段路径
-- 语义错误（重复 id、`sun.direction` 为零向量、相机 position 等于 target、schemaVersion 不支持等）→ `SEMANTIC_ERROR`
+- 字段不合法（缺失、类型错、越界、枚举错、未知字段、schemaVersion 不支持）→ `SCHEMA_ERROR`，带字段路径
+- 语义错误（重复 id、`sun.direction` 为零向量、相机 position 等于 target 等）→ `SEMANTIC_ERROR`
 - 错误对象结构、路径格式、允许的字段与范围：见 `docs/world-schema-v0.md`
 - 一次校验最多收集 50 条错误，尽量一次给全，而不是修一个报一个
 - 首次加载失败：页面显示清晰的错误面板（标题 + 每条 `路径: 说明`）+ 重新加载按钮；不得白屏或抛出未捕获异常
