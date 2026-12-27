@@ -1,11 +1,12 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 20:20（Asia/Shanghai）· 更新人：DeepSeek
+> 最后更新：2026-12-27 20:33（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
 - **M5「分发 / 协作」** — 规格：`docs/SPEC-m5.md`
-  - 状态：**进行中（DeepSeek 直接实现，不动用 GPT / Codex 额度）**：M5a 自包含世界包 `.worldpack`（ZIP store、manifest + SHA-256、world.json + 引用纹理、浏览器导出/导入与资源覆盖）+ M5b 语义版本对比（纯 world diff + 编辑器 UI）+ 发布/子路径验证
+  - 状态：**实现完成、自测通过，待制作人验收**（DeepSeek 直接实现，未动用 GPT / Codex 额度）；记录见 `docs/reviews/M5-review-2026-12-27.md`，实现提交 `fbc639d`
+  - 内容：M5a 自包含世界包 `.worldpack`（stored-ZIP、manifest + SHA-256、规范 world.json + 引用纹理、确定性导出、严格导入、对象 URL 资产覆盖与清理）+ M5b 只读语义版本对比（旧文件/旧世界包/磁盘版本，结果自动过期）+ 静态根路径/`/worldloom/` 子路径发布验证
 - **M4「资产 / 表现层」** — 规格：`docs/SPEC-m4.md`
   - 状态：**已通过制作人验收（2026-12-27）**（DeepSeek 直接实现，未动用 GPT / Codex 额度）；记录见 `docs/reviews/M4-review-2026-12-27.md`，实现提交 `0aa486c`
   - 内容：M4a 纹理资产管线（可选 `material.texture`、原创 stone/mosaic 与生成脚本、缓存/白色回退、draw run、编辑器/AI 同步）+ M4b 方向光阴影（2048² 深度图、3×3 PCF、世界变化重算）与轻量 Blinn-Phong 高光
@@ -52,16 +53,19 @@
 - [x] M4 实现（DeepSeek 直接实现，零 GPT 额度，`0aa486c`）：`material.texture` 安全路径校验、`scripts/generate-textures.mjs` 与原创纹理、`src/engine/{textures,runs,bounds}.ts`、阴影/高光渲染、编辑器「纹理」输入、AI 提示词/协议/预览同步、默认世界 19 个实体用上纹理、ADR 0003 与文档更新
 - [x] M4 自测通过（typecheck / 155 项测试 / build / Edge 实测纹理与阴影、热重载切换太阳方向、缺纹理回退、非法路径拒绝、编辑器改/清纹理与撤销、AI 纹理指令预览/应用/撤销、游玩模式按 E 点亮金心、生产 preview；发现旧 dev 服务器需重启才能服务新增资源目录）
 - [x] M4 制作人验收通过（2026-12-27）
+- [x] M5 规格与 ADR（`b4032ba`）：`docs/SPEC-m5.md`、`docs/decisions/0004-worldpack.md`；世界契约/AI 协议未改
+- [x] M5 实现（DeepSeek 直接实现，零 GPT 额度，`fbc639d`）：`src/package/{zip,pack,browser}.ts`、`src/diff/world-diff.ts`、`src/app/assets.ts`；渲染器/纹理缓存改为资产 resolver；编辑器「导出世界包」「导入 `.worldpack`」「版本对比」；文档、测试与 HUD 标题 M5
+- [x] M5 自测通过（typecheck / 173 项测试 / build / Edge 实测导出→保存→导入还原、包内纹理覆盖站点、普通导入清覆盖、重导出包内资产、损坏包与缺纹理拒绝、版本对比与过期、AI 整份替换清覆盖、游玩回归、preview 与 `/worldloom/` 子路径部署）
 
-## 进行中
+## 待制作人验收
 
-- **M5**（DeepSeek 直接实现，零 GPT 额度）：`docs/SPEC-m5.md` Part A 世界包 + Part B 版本对比 + Part C 发布/验证/文档；随后自测、Edge 实测与提交。
+- **M5**：请制作人按 `docs/SPEC-m5.md`「验收清单」验收（页面在 `http://localhost:5173/`，已刷新为干净初始世界）：编辑模式「导出世界包」并保存 → 改名字/纹理 → 导入刚导出的 `.worldpack` 看还原 → 试「版本对比」旧文件/磁盘 → 旧 M0–M4 功能顺手回归。
 
 ## 下一步（建议）
 
-1. M5 完成后由 DeepSeek 自测并交制作人验收；通过后由制作人决定公网部署（GitHub 仓库 / Pages）或后续方向。
-2. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验；提示词数值精度精简、AI 面板错误联动；编辑器中 interaction 的可视化编辑（目前用 JSON / AI 指令）；`AGENTS.md` 中旧的 M0 文案待文件解锁后更新；纹理 mipmap、阴影级联/动态物体留待后续表现迭代。
-4. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
+1. 制作人验收 M5；通过后由制作人决定公网部署（GitHub 仓库 / Pages）或后续方向（M6 范围需制作人另行确定）。
+2. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验；提示词数值精度精简、AI 面板错误联动；编辑器中 interaction 的可视化编辑（目前用 JSON / AI 指令）；`AGENTS.md` 中旧的 M0 文案待文件解锁后更新；纹理 mipmap、阴影级联/动态物体留待后续表现迭代；世界包 deflate/签名、资产内容 diff、多人协作/云端存储暂缓。
+3. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
 
 ## 阻塞与风险
 
@@ -69,7 +73,7 @@
 - WebGPU 需要最新版 Chrome / Edge 且启用硬件加速；本机有 Edge 与 RTX 5060，已在 Edge 验证画面和鼠标锁定。
 - 项目名 `Worldloom（织界）` 为暂定工作名，最终由制作人决定。
 - P1 锁文件已改回官方源；本机未能对官方源做一次全新的 `npm ci`（网络不稳），仅完成锁文件 JSON、`npm ls` 与既有依赖验证。正式发布前可在网络正常时跑一次干净安装复验。
-- dev 服务器仍在运行（PID 21652，`http://localhost:5173/`）；preview 服务器（PID 23160）与临时子路径测试服务器已停止并清理。
+- dev 服务器仍在运行（`http://localhost:5173/`）；preview 与临时子路径测试服务器已停止并清理。
 
 ## 未验证 / 待制作人确认
 
@@ -227,3 +231,15 @@
 - 已知限制：纹理无 mipmap（远处可能轻微闪烁）；仅本地 PNG/WebP/JPEG 的 RGB 颜色；失败 URL 缓存为白色，修复文件后需刷新页面；阴影为整世界静态 2048² 单张图、无级联/动态物体；仅 Sun 项受阴影，高光为固定指数。
 - 清理：页面已回到 `http://localhost:5173/` 的干净初始世界（显示 M4）；临时缺纹理/非法路径/翻转太阳方向均已恢复；preview 已关闭；工作树在文档提交后干净。
 - Next suggested task: 制作人按 `docs/SPEC-m4.md` Part B B3 验收 M4 → 通过后决定公网部署或 M5。
+
+## 实现与自测记录 — DeepSeek（DSH）— 2026-12-27 20:31
+- 结论：**M5 实现完成、自测通过，待制作人验收**（未调用 Codex，零 GPT/Plus 额度）。完整记录见 `docs/reviews/M5-review-2026-12-27.md`。
+- 提交：`b4032ba`（规格/状态）、`fbc639d`（stored-ZIP/世界包、资产覆盖、语义 diff、编辑器 UI、测试与文档）；ADR 0004、`docs/SPEC-m5.md`。
+- 重跑：`typecheck` 通过；`test` **173/173**（M4 原 155 项全部保留 + package 9 + diff 7 + asset-registry 2）；`build` 通过（JS 63.08 kB / gzip 24.04 kB）；`dependencies` 仍为空；未改 package/lock/vite/worlds/世界契约/AI 协议。
+- 默认世界导出：`.worldpack` 87,969 B（manifest 402 B、world 53,146 B、mosaic 17,245 B、stone 16,738 B）；manifest 哈希与仓库资源一致；重复构建字节一致由单测覆盖。
+- Edge 实测：导出触发下载→在 `edge://downloads/` 点保存→文件 87,969 B；改名/改纹理后导入包恢复原世界/纹理、状态未修改、历史清空；导入“stone 换成 mosaic 并重算哈希”的临时包后立柱/台阶显示 mosaic（包资产覆盖站点）并保存截图；导入普通 JSON 后石纹恢复（覆盖清除）；再次导出后包内 stone 哈希等于 mosaic；截断包报 `$: 不是有效的 ZIP：找不到中央目录结尾` 并保留旧世界；缺纹理导出报 `$.assets["assets/missing.png"]` 且不下载；版本对比（磁盘一致、改名、改纹理后过期并重比、旧 `.worldpack` 文件）通过；AI 整份替换后旧包覆盖清除（单 `court` 显示石砖）；游玩 W→E→撤销回归通过；`preview` 与 `/worldloom/` 子路径下对比与导出成功。
+- 自动化新增：stored-ZIP 往返/确定性/损坏/压缩/加密/ZIP64/重复路径，世界包构建/解析/空纹理/缺失/上限/字段路径/篡改/未声明文件/缺引用，资产上传签名校验与去重 fetch，资产登记表 adopt/clear/失败回滚，世界/环境/实体/顺序 diff 与格式化，原纹理缓存测试随 resolver 签名更新。
+- 未实测项：DevTools 控制台原文、真实鼠标手感、帧率、无 WebGPU 设备降级、系统级“另存为”路径（历史遗留）；非安全 HTTP 来源下 Web Crypto 不可用与近 16 MiB/64 资源边界未在浏览器 UI 中逐一实测（由单测覆盖逻辑）；未用第三方 ZIP 工具变体测试。
+- 已知限制：ZIP 仅 stored、不压缩（默认世界约 88 KB）；无数字签名/发布者身份；无资产内容级 diff、多人实时协作、云端存储；包内对象 URL 覆盖只在当前页面会话生效，刷新后需重新导入；Edge 下载 `.worldpack` 需按弹层/下载页「保存」；Web Crypto 需要 HTTPS 或 localhost。
+- 清理：临时 worldpack、截断包、脚本、临时子路径服务器脚本与 Downloads 中两个测试包已删除，无 `.crdownload`；Edge 已回 `http://localhost:5173/` 的干净 M5 初始画面；preview 与子路径服务器已停；工作树在文档提交后干净。
+- Next suggested task: 制作人按 `docs/SPEC-m5.md`「验收清单」验收 M5 → 通过后决定公网部署或后续方向。
