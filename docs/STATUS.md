@@ -1,11 +1,11 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 15:48（Asia/Shanghai）· 更新人：Codex
+> 最后更新：2026-12-27 16:02（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
 - **M1「可编辑内核 + 最小编辑器」** — 规格：`docs/SPEC-m1.md`
-  - 状态：**M1a 评审通过（`1669809`，评审见 `docs/reviews/M1a-review-2026-12-27.md`）；M1b 完成待评审**（最小编辑器 UI）
+  - 状态：**M1a、M1b 均通过技术评审（M1b 含 P1 修复 `8aae392`），待制作人验收**；评审见 `docs/reviews/M1a-review-2026-12-27.md`、`docs/reviews/M1b-review-2026-12-27.md`
   - 实现：Codex（本地 CLI `codex exec`，GPT-6.3 Astra，低推理档位），由 DeepSeek 驱动与评审
 - **M0「第一帧」** — 已通过制作人验收（2026-12-27，制作人确认环顾正常）；规格 `docs/SPEC-v0.0.1.md`；评审见 `docs/reviews/M0-review-2026-12-27.md`
 
@@ -27,17 +27,18 @@
 
 - [x] M1a 实现（Codex，15:33 开始，15:42 完成）
 - [x] M1a 评审通过（DeepSeek：typecheck / 61 项测试 / build / Edge 回归 M0 全部通过）
+- [x] M1b 实现（Codex `95cb269`）：编辑模式、点选高亮、属性面板、增删、撤销重做、导入导出、冲突保护、拾取单测
+- [x] M1b 评审通过（DeepSeek：typecheck / 72 项测试 / build / Edge 实点 B7；发现 P1 导出缺陷 → Codex `8aae392` 修复 → 评审人延迟保存复验通过）
 
-## 待评审
+## 待制作人验收
 
-- **M1b**（Codex，DeepSeek 驱动）：`docs/SPEC-m1.md` Part B —— 最小编辑器 UI（点选/属性/增删/撤销重做/导出导入/高亮/热重载冲突处理/拾取单测）。
+- **M1（M1a + M1b）**：请制作人按 `docs/SPEC-m1.md` Part B B7 清单在浏览器里复验（页面已开在 `http://localhost:5173/`）；重点补验真实鼠标手感、帧率。
 
 ## 下一步（建议）
 
-1. M1b 由 DeepSeek 评审（代码、测试、浏览器实测 B7 清单）；通过后交制作人验收。
-2. 若 M1b 有缺陷，由 DeepSeek 写修复指令交 Codex 修复后再评审。
-3. 公开发布（GitHub 仓库 / Pages / 链接）由制作人决定时机；技术上已支持子路径部署。**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
-4. M1 通过后再考虑 M2（AI 生成层，复用同一命令层）。
+1. 制作人验收 M1；验收通过后由制作人决定：先做公开部署（GitHub 仓库 / Pages），或直接进入 M2「AI 生成层」（必须复用同一 WorldStore 命令层，AI 只产出命令/合法世界文件）。
+2. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验。
+3. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
 
 ## 阻塞与风险
 
@@ -152,15 +153,6 @@
 - Known issues / risks: 工具无法核验 Edge 地址。高亮用青色，冲突保留最新磁盘文本。
 - Next suggested task: Edge 复验 B7 十项。
 
-M1b P1 导出延迟保存修复进行中（Codex）
-## Handoff ? Codex ? 2026-12-27 15:56
-- Task: M1b P1 ?????????
-- Changed: panel.ts ?? 1 ?????????????????? URL?????????markSaved() ????? README ? CHANGELOG?
-- Verified: npm.cmd run typecheck?test?72/72??build ???B7 ? 6 ?????????? Edge ?????? 2 ???????????????Downloads ?? 52,210 ??? .world.json?JSON ???????? .crdownload?
-- How to open: npm.cmd run dev ? http://localhost:5173/ ? ???? ? ???
-- Known issues / risks: ??????? Blob ?????????????????????????
-- Next suggested task: ? Edge ????????????
-
 ## Handoff — Codex — 2026-12-27 15:56
 - Task: M1b P1 导出延迟保存修复。
 - Changed: panel.ts 移除 1 秒回收定时器，由浏览器卸载文档时释放 URL。序列化、文件名、markSaved() 不变。更新 README 和 CHANGELOG。
@@ -168,3 +160,13 @@ M1b P1 导出延迟保存修复进行中（Codex）
 - How to open: npm.cmd run dev → http://localhost:5173/ → 编辑世界 → 导出。
 - Known issues / risks: 同页多次导出的 Blob 保留至文档卸载。浮窗直接点击受阻，未测「另存为」。
 - Next suggested task: 在 Edge 浮窗复验延迟「另存为」。
+
+## 评审记录 — DeepSeek（DSH）— 2026-12-27 16:00
+- 结论：**M1b 通过技术评审（P1 已修复并复验），M1 整体待制作人验收。** 完整记录见 `docs/reviews/M1b-review-2026-12-27.md`。
+- 亲自重跑：`typecheck` 通过；`test` 72/72 通过；`build` 通过；无新增依赖；世界契约 / vite 配置 / 示例世界未改；生产包无 setInterval、源码无外链。
+- 浏览器实测（Edge/WebGPU）：编辑模式进出与指针锁定恢复；画布点选立柱/天空取消/列表行点选 + 3D 青色高亮 + 属性面板；改色、非法缩放拒绝并回填、撤销重做与脏状态；输入框打字不触发相机；添加方块/圆柱/平面、删除与撤销；导入合法/坏文件；右键拖动环顾；R 重置；热重载脏时暂停与手动载入、干净时自动应用且相机不动；生产 preview 打开编辑面板。
+- P1 复验：修复 `8aae392` 后，Edge 弹出下载确认后等待 2.5 秒以上再点「保存」，Downloads 生成合法 `导出复验.world.json`（52,191 字节、120 实体），无 `.crdownload` 残留。
+- 未独立验证：真实系统鼠标在两种模式下的转头手感、帧率、无 WebGPU 降级、控制台日志、Edge「另存为」路径。
+- P2：导出触发即 `markSaved`，若用户取消下载弹窗界面会先显示未修改（可选优化）；Edge 下载确认属浏览器行为，README 已注明点「保存」。
+- 清理：临时导入文件、测试导出的 Downloads 文件与卡住的 `.crdownload` 已删除；工作树干净。
+- Next suggested task: 制作人按 B7 清单验收 M1 → 通过后由制作人决定公开部署或 M2「AI 生成层」（复用 WorldStore 命令层）。

@@ -18,3 +18,6 @@
 - **fix(release)：** P1 锁文件下载地址全部由 npmmirror 改回官方 npm 源；P2 Vite `base: './'`，子路径部署（模拟 GitHub Pages `/worldloom/`）实测通过；新增 `.gitattributes` 统一行尾。
 - **docs(arch)：** 新增 `docs/ARCHITECTURE.md` 与 ADR 0002——唯一主干（世界文档 + WorldCore + WorldStore 命令层）+ 可插拔能力层；`AGENTS.md` 增加「组合纪律」。下一颗承重螺丝提议为 M1「可编辑内核 + 最小编辑器」，待制作人确认。
 - **feat(m1a)** 主应用统一由 WorldStore 管理世界，支持七条原子命令、冻结快照、100 步历史、保存基线和序列化往返。新增 27 项核心测试和 2 项运行时集成测试。
+- **feat(m1b)** 最小编辑器：点选与青色高亮、属性面板、增删、撤销重做、导入导出、脏状态与磁盘热重载冲突保护；新增拾取/放置 10 项测试与热重载冲突运行时测试（共 72 项）。
+- **fix(m1b)** 修复 Edge 延迟确认保存时导出卡在 `.crdownload` 的问题（不再在 1 秒后回收 Blob URL）；评审人复验延迟保存成功。
+- **review(m1b)：** 技术评审通过（无 P0；P1 已修复），记录见 `docs/reviews/M1b-review-2026-12-27.md`（含 4 张实测截图）；待制作人验收。
