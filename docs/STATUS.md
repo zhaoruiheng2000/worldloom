@@ -1,9 +1,12 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 16:12（Asia/Shanghai）· 更新人：DeepSeek
+> 最后更新：2026-12-27 16:16（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
+- **M2「AI 生成层」** — 规格：`docs/SPEC-m2.md`
+  - 状态：**M2a 进行中**（WorldStore 批量命令 + AI 协议/提示词 + 测试，无 UI）；M2b（AI 协作面板）待 M2a 评审通过后开始
+  - 实现：Codex（本地 CLI `codex exec`，GPT-6.3 Astra，低推理档位），由 DeepSeek 驱动与评审
 - **M1「可编辑内核 + 最小编辑器」** — 规格：`docs/SPEC-m1.md`
   - 状态：**已通过制作人验收（2026-12-27）**；技术评审见 `docs/reviews/M1a-review-2026-12-27.md`、`docs/reviews/M1b-review-2026-12-27.md`
   - 实现：Codex（本地 CLI `codex exec`，GPT-6.3 Astra，低推理档位），由 DeepSeek 驱动与评审
@@ -31,15 +34,16 @@
 - [x] M1b 评审通过（DeepSeek：typecheck / 72 项测试 / build / Edge 实点 B7；发现 P1 导出缺陷 → Codex `8aae392` 修复 → 评审人延迟保存复验通过）
 - [x] M1 制作人验收通过（2026-12-27）
 
-## 待制作人决策
+## 进行中
 
-- 下一步选公开部署（GitHub 仓库 / Pages）还是直接进入 M2「AI 生成层」；或按 `docs/ARCHITECTURE.md` 的停止/复评条件先做稳定化。
+- **M2a**（Codex，DeepSeek 驱动）：`docs/SPEC-m2.md` Part A —— `dispatchBatch/previewBatch`、`parseAiReply/describeCommand`、`buildEditPrompt/buildNewWorldPrompt`、`docs/AI-PROTOCOL.md`、新增测试。
 
 ## 下一步（建议）
 
-1. M1 已验收。由制作人决定：先做公开部署（GitHub 仓库 / Pages），或进入 M2「AI 生成层」（必须复用同一 WorldStore 命令层，AI 只产出命令/合法世界文件）。
-2. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验。
-3. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
+1. M2a 完成后由 DeepSeek 评审（代码、测试、纯逻辑）；通过后启动 M2b「AI 协作」面板（复制提示词 → 粘贴 JSON → 预览 → 应用/撤销；不联网、不存 Key）。
+2. M2b 评审通过后交制作人验收 M2；验收通过后制作人再决定公开部署或按路线进入 M3。
+3. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验。
+4. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
 
 ## 阻塞与风险
 
