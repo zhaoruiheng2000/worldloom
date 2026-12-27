@@ -1,11 +1,12 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 16:57（Asia/Shanghai）· 更新人：DeepSeek
+> 最后更新：2026-12-27 17:07（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
 - **M3「行为 / 可玩层」** — 规格：`docs/SPEC-m3.md`
-  - 状态：**进行中（DeepSeek 直接实现，不动用 GPT / Codex 额度）**：M3a 游玩模式（步行/重力/碰撞/跳跃/台阶/坠落重生）+ M3b 可交互对象（可选 `interaction` 字段、`entity.setInteraction` 命令、AI 协议同步、游玩按 E 交互）
+  - 状态：**实现完成、自测通过，待制作人验收**（DeepSeek 直接实现，未动用 GPT / Codex 额度）；记录见 `docs/reviews/M3-review-2026-12-27.md`，实现提交 `f718c5d`
+  - 内容：M3a 游玩模式（步行/重力/AABB 碰撞/跳跃/台阶/坠落重生/出生点寻地）+ M3b 可交互对象（可选 `interaction` 字段、`entity.setInteraction` 命令、AI 协议/提示词同步、按 E 经 WorldStore 点亮金心）
 - **M2「AI 生成层」** — 规格：`docs/SPEC-m2.md`
   - 状态：**已通过制作人验收（2026-12-27）**；评审见 `docs/reviews/M2a-review-2026-12-27.md`、`docs/reviews/M2b-review-2026-12-27.md`
   - 实现：Codex（本地 CLI `codex exec`，GPT-6.3 Astra，低推理档位），由 DeepSeek 驱动与评审
@@ -40,17 +41,18 @@
 - [x] M2b 实现（Codex 编码与自测，评审人补完文档并提交 `cde170a`）：AI 协作面板、复制提示词、解析预览、批量应用/一步撤销、整份世界替换警告、过期预览失效、HUD 标题 M2
 - [x] M2b 评审通过（DeepSeek：typecheck / 106 项测试 / build / Edge 实测复制、预览、应用撤销、错误、过期预览、整份替换、preview；无 P0/P1）
 - [x] M2 制作人验收通过（2026-12-27）
+- [x] M3 实现（DeepSeek 直接实现，零 GPT 额度，`f718c5d`）：`src/play/` 纯逻辑、游玩模式 UI/输入、`interaction` 字段与命令、AI 同步、默认世界心形交互、文档更新
+- [x] M3 自测通过（typecheck / 123 项测试 / build / Edge 实测步行上台阶 + 按 E 点亮金心 + 编辑器撤销 + 跳跃落地像素复原 / preview；发现并修复出生点在平台外导致坠落循环的问题）
 
-## 进行中
+## 待制作人验收
 
-- **M3**（DeepSeek 直接实现，零 GPT 额度）：`docs/SPEC-m3.md` Part A 游玩模式 + Part B 可交互对象；随后进行自测、Edge 实测、文档与提交。
+- **M3**：请制作人按 `docs/SPEC-m3.md` Part C 清单验收（页面在 `http://localhost:5173/`）：开始游玩 → 走到塔顶按 E 点亮金心 → 结束游玩 → 编辑器撤销；可另试撞柱、跳跃、走下平台看重生。
 
 ## 下一步（建议）
 
-1. M3 完成后由 DeepSeek 自测（纯逻辑单测 + Edge 实测：步行/碰撞/跳跃/台阶/坠落重生/按 E 点亮金心/编辑器与 AI 回归）并交制作人验收。
-2. 制作人验收 M3 后决定：公网部署（GitHub 仓库 / Pages）或按路线进入 M4「资产 / 表现层」。
-3. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验；提示词数值精度精简、AI 面板错误联动；编辑器中 interaction 的可视化编辑（目前用 JSON / AI 指令）。
-4. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
+1. 制作人验收 M3；通过后由制作人决定公网部署（GitHub 仓库 / Pages）或按路线进入 M4「资产 / 表现层」。
+2. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验；提示词数值精度精简、AI 面板错误联动；编辑器中 interaction 的可视化编辑（目前用 JSON / AI 指令）；`AGENTS.md` 中旧的 M0 文案待文件解锁后更新。
+3. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
 
 ## 阻塞与风险
 
@@ -192,3 +194,14 @@
 - P2：提示词保留全精度（约 25KB，后续可精简）；AI 错误区与全局编辑错误区未联动；AI 面板较长，后续可做折叠。
 - 清理：页面已刷新回初始世界（编辑模式外）；测试未写项目文件；工作树干净。
 - Next suggested task: 制作人按 `docs/SPEC-m2.md` B4 验收 M2 → 通过后决定公开部署或 M3「行为 / 可玩层」。
+
+## 实现与自测记录 — DeepSeek（DSH）— 2026-12-27 17:06
+- 结论：**M3 实现完成、自测通过，待制作人验收**（未调用 Codex，零 GPT/Plus 额度）。完整记录见 `docs/reviews/M3-review-2026-12-27.md`。
+- 提交：`f718c5d`（代码 + 契约/协议/README/CHANGELOG 更新）；规格 `docs/SPEC-m3.md`。
+- 重跑：`typecheck` 通过；`test` **123/123**（原 106 全部保留 + play 12 + interact 5）；`build` 通过；无新增依赖；未改 package/vite 配置；生产 `preview` 可进入/退出游玩模式。
+- 实现：`src/play/collision.ts`、`player.ts`、`interact.ts`；三态输入（fly/edit/play）；游玩 HUD（按钮/准星/提示/交互提示）；`Entity.interaction` 可选字段 + 校验 + `entity.setInteraction` 命令 + describe/AI 提示词/协议同步；默认 `heart` 交互；编辑模式/AI 面板保持可用。
+- Edge 实测：开始游玩 → 出生点落在地面且正对塔门（修复了相机在平台外导致坠落循环的问题）；点击画面锁定鼠标；按住 W 约 3.3 秒自动走上台阶到 sanctum，出现「按 E：点亮金心」；按 E 后心形变金色、提示消失；结束游玩 → 编辑模式显示「已修改」，选中 heart 属性为 [1,0.72,0.18]，撤销一次恢复 [0.1,0.57,0.6] 且「未修改」；Space 起跳前后截图哈希一致（落地回原位）。
+- 自动化覆盖：重力落地、步行/奔跑/斜向归一化、撞墙与沿墙滑动、跳跃/按住不连跳、0.22m 台阶可上而 2m 墙不可爬、台阶自动抬升、坠落重生、dt clamp/确定性、平台外相机出生点找地；AABB 距离/最近交互/范围/并列、interaction 合法与 8 种非法路径、setInteraction 原子/批量/撤销、提示词/协议。
+- 未实测项：真实鼠标环顾手感、帧率、无 WebGPU 降级、控制台日志（历史遗留）；浏览器中未逐一手动撞墙/坠落重生/R 重生（由单测覆盖，台阶与 E 交互已实测）。
+- 已知限制：碰撞为世界 AABB 近似，不支持斜面/移动平台；interaction 暂无编辑器属性表单（JSON 或 AI 指令可编辑）；交互结果写入世界并产生撤销步，不自动存盘。
+- Next suggested task: 制作人按 `docs/SPEC-m3.md` Part C 验收 → 通过后决定公开部署或 M4「资产 / 表现层」。
