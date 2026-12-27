@@ -1,11 +1,11 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 16:21（Asia/Shanghai）· 更新人：DeepSeek
+> 最后更新：2026-12-27 16:32（Asia/Shanghai）· 更新人：DeepSeek
 
 ## 当前里程碑
 
 - **M2「AI 生成层」** — 规格：`docs/SPEC-m2.md`
-  - 状态：**M2a 评审通过（`0a90f12`，评审见 `docs/reviews/M2a-review-2026-12-27.md`）；M2b 进行中**（AI 协作面板）
+  - 状态：**M2a（`0a90f12`）与 M2b（`cde170a`）均通过技术评审，待制作人验收**；评审见 `docs/reviews/M2a-review-2026-12-27.md`、`docs/reviews/M2b-review-2026-12-27.md`
   - 实现：Codex（本地 CLI `codex exec`，GPT-6.3 Astra，低推理档位），由 DeepSeek 驱动与评审
 - **M1「可编辑内核 + 最小编辑器」** — 规格：`docs/SPEC-m1.md`
   - 状态：**已通过制作人验收（2026-12-27）**；技术评审见 `docs/reviews/M1a-review-2026-12-27.md`、`docs/reviews/M1b-review-2026-12-27.md`
@@ -35,16 +35,18 @@
 - [x] M1 制作人验收通过（2026-12-27）
 - [x] M2a 实现（Codex `0a90f12`）：`dispatchBatch/previewBatch`、`parseAiReply/describeCommand/buildEditPrompt/buildNewWorldPrompt`、`docs/AI-PROTOCOL.md`、新增 34 项测试
 - [x] M2a 评审通过（DeepSeek：typecheck / 106 项测试 / build / 纯逻辑与安全边界检查全部通过）
+- [x] M2b 实现（Codex 编码与自测，评审人补完文档并提交 `cde170a`）：AI 协作面板、复制提示词、解析预览、批量应用/一步撤销、整份世界替换警告、过期预览失效、HUD 标题 M2
+- [x] M2b 评审通过（DeepSeek：typecheck / 106 项测试 / build / Edge 实测复制、预览、应用撤销、错误、过期预览、整份替换、preview；无 P0/P1）
 
-## 进行中
+## 待制作人验收
 
-- **M2b**（Codex，DeepSeek 驱动）：`docs/SPEC-m2.md` Part B —— 编辑模式「AI 协作」面板（复制提示词 → 粘贴 JSON → 预览 → 应用/撤销；不联网、不存 Key）。
+- **M2（M2a + M2b）**：请制作人按 `docs/SPEC-m2.md` Part B B4 清单验收（页面已开在 `http://localhost:5173/`；编辑模式右侧往下滚动到「AI 协作」）。
 
 ## 下一步（建议）
 
-1. M2b 完成后由 DeepSeek 评审并在 Edge 中实测（复制提示词、粘贴真实外部 AI 的 JSON、预览、应用/撤销、坏输入、过期预览、整份世界替换、preview 构建）。
-2. M2b 通过后交制作人验收 M2；验收通过后制作人再决定公开部署或按路线进入 M3。
-3. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验。
+1. 制作人验收 M2（建议用常用 ChatGPT/DeepSeek 真实走一遍：填需求 → 复制修改提示词 → 粘贴给 AI → 把返回 JSON 粘回 → 解析预览 → 应用 → 撤销）。
+2. 验收通过后由制作人决定：先做公开部署（GitHub 仓库 / Pages）或按路线进入 M3「行为 / 可玩层」。
+3. 未排期 P2：`src/world/validate.ts` 等文件格式化；导出被用户取消时 `markSaved` 的 UX；官方源全新 `npm ci` 复验；提示词数值精度精简、AI 面板错误与编辑错误区联动。
 4. 公开发布时机由制作人决定；**不主动去任何社区发帖或打招呼**（制作人只潜水观察）。
 
 ## 阻塞与风险
@@ -178,22 +180,12 @@
 - 清理：临时导入文件、测试导出的 Downloads 文件与卡住的 `.crdownload` 已删除；工作树干净。
 - Next suggested task: 制作人按 B7 清单验收 M1 → 通过后由制作人决定公开部署或 M2「AI 生成层」（复用 WorldStore 命令层）。
 
-## M2a ?????Codex?16:14 ???
-
-- [x] A1 ???????????????????????????????? 100 ???????????
-- [x] A1 ???????200/201 ?????????????????????????
-- [x] A2.1 ? JSON??????????????????????????????????
-- [x] A2.2 ??????????????
-- [x] A2.3 ??????????????120 ???????????????????
-- [x] A3 ???README ? CHANGELOG ????
-- [x] A4 ? 72 ?????? 34 ????????????????
-- [x] A5 ???????????????????????? UI???????Vite ???????????
-- [ ] ?????????????????M2b ?????????
-
-## Handoff ? Codex ? 2026-12-27 16:18
-- Task: M2a ??
-- Changed: ??????????AI ????????????
-- Verified: npm.cmd run typecheck?test?106/106??build ??
-- How to open: npm.cmd run dev ? http://localhost:5173/
-- Known issues / risks: ???????????????
-- Next suggested task: ??????? M2b
+## 评审记录 — DeepSeek（DSH）— 2026-12-27 16:32
+- 结论：**M2b 通过技术评审（无 P0/P1），M2 整体待制作人验收。** 完整记录见 `docs/reviews/M2b-review-2026-12-27.md`。
+- 过程：Codex 完成代码与自测（106 项测试通过）后卡在自带浏览器工具；评审人终止任务、补完 README/CHANGELOG/文档并提交 `cde170a`。
+- 重跑：`typecheck` 通过；`test` 106/106；`build` 通过；无新增依赖；世界契约 / vite 配置 / 示例世界未改；AI 面板无 fetch/WebSocket/存储/Key 调用；生产包无 setInterval。
+- Edge 实测：空需求被拦截；复制修改提示词（剪贴板 25,539 字，含需求原文、协议、全部 120 个实体 id）；复制新建提示词（1,312 字，含 schema 与最小示例）；一份 AI 指令包预览/应用/一步撤销重做（世界改名金辉之塔 + 心形变金色）；命令级错误显示「第 2 条命令：$.entities: 找不到实体 "ghost"」；撤销使旧预览自动失效并禁用应用；整份新世界替换（3 实体、清空历史、重置相机、警告可见）；非法世界字段报错并保留原世界；`preview` 构建标题 M2 且 AI 面板可用。
+- 未独立验证：剪贴板被禁用时的降级提示未实机模拟；帧率、无 WebGPU 降级、控制台日志仍为历史未测项。
+- P2：提示词保留全精度（约 25KB，后续可精简）；AI 错误区与全局编辑错误区未联动；AI 面板较长，后续可做折叠。
+- 清理：页面已刷新回初始世界（编辑模式外）；测试未写项目文件；工作树干净。
+- Next suggested task: 制作人按 `docs/SPEC-m2.md` B4 验收 M2 → 通过后决定公开部署或 M3「行为 / 可玩层」。
