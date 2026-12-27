@@ -1,12 +1,12 @@
 # 项目状态（STATUS）
 
-> 最后更新：2026-12-27 15:08（Asia/Shanghai）· 更新人：Codex
+> 最后更新：2026-12-27 15:22（Asia/Shanghai）· 更新人：DeepSeek（评审）
 
 ## 当前里程碑
 
 - **M0「第一帧」** — 规格：`docs/SPEC-v0.0.1.md`
-- 状态：**已实现，待评审与制作人验收**
-- 归属：Codex
+- 状态：**已实现，技术评审通过，待制作人验收**
+- 归属：Codex 实现（`73cc2c6`）；DeepSeek 评审（见 `docs/reviews/M0-review-2026-12-27.md`）
 
 ## 已完成
 
@@ -26,20 +26,24 @@
 
 ## 下一步（建议）
 
-1. 评审 AI（DeepSeek / 另一模型）复核代码与验收项。
-2. 制作人在浏览器中人工验收（见 `docs/WORKFLOW.md` 第 8 节）。
-3. 通过后：建 GitHub 仓库、GitHub Pages 部署 demo，按调研笔记去 The Seed Discord / RFC 0002 打招呼。
+1. 制作人在浏览器中人工验收（见 `docs/WORKFLOW.md` 第 8 节与评审记录；重点补验真实鼠标转头手感、帧率）。
+2. 验收通过后：修 P1 锁文件镜像地址 → 建 GitHub 仓库 → GitHub Pages 部署 demo（需设置 Vite base）。
+3. 发布 demo 链接，按调研笔记去 The Seed Discord / RFC 0002 / OriEra Discussions 等打招呼。
+4. 由制作人决定 M1 方向（步行碰撞 / 编辑器 / AI 生成层等）。
 
 ## 阻塞与风险
 
 - 本机 npm 受 PowerShell 执行策略影响，已约定统一用 `npm.cmd`。
 - WebGPU 需要最新版 Chrome / Edge 且启用硬件加速；本机有 Edge 与 RTX 5060，已在 Edge 验证画面和鼠标锁定。
 - 项目名 `Worldloom（织界）` 为暂定工作名，最终由制作人决定。
+- `package-lock.json` 的 `resolved` 地址指向 npmmirror 镜像，公开推送前应改为官方源并复验（P1，非 M0 功能阻断）。
+- dev（PID 21652）与 preview（PID 23160）两个本地服务仍在运行，供制作人验收使用。
 
 ## 未验证 / 待制作人确认
 
-- 详见末尾交接。官方 npm 源首次连接重置，首次安装单次指定 npmmirror，锁文件使用镜像地址，未修改全局配置。
+- 官方 npm 源首次连接重置，首次安装单次指定 npmmirror，锁文件使用镜像地址，未修改全局配置（公开前需处理）。
 - 采用 Vite publicDir 并忽略 worlds 的 HMR，静态几何在换世界时合批。按契约将规格中的版本错误归为 SCHEMA_ERROR，契约未改。
+- 评审人未独立验证：真实鼠标移动转头（系统级鼠标输入授权超时；指针锁定本身已确认成功）、帧率测量、无 WebGPU 降级、控制台未捕获异常抓取。详见评审记录第 5 节。
 - 远程仓库、演示部署尚未建立。
 
 ## Handoff — DeepSeek（DSH）— 2026-12-27 15:00
@@ -67,3 +71,12 @@
 - How to open: `npm.cmd run dev` → http://localhost:5173/
 - Known issues / risks: 帧率和无 WebGPU 降级未人工验证。
 - Next suggested task: 制作人用 Edge 复验热更新时延与流畅度。
+
+## 评审记录 — DeepSeek（DSH）— 2026-12-27 15:22
+- 结论：**技术评审通过，无 P0 阻断；待制作人人工验收。** 完整记录见 `docs/reviews/M0-review-2026-12-27.md`。
+- 亲自重跑：`typecheck` 通过；`test` 32/32 通过；`build` 通过；dev 与 preview 页面均正常。
+- 亲自浏览器验证（Edge/WebGPU）：首帧、指针锁定与 Esc、W/D 移动、R 重置（截图哈希与初始完全一致）、改色热重载且保留相机、坏文件报错并保留旧画面（`$.entities[101].scale[1]: 必须是有限数字`）、修复后恢复、首次加载失败显示错误与重新加载按钮。
+- 代码审查：无外部引擎依赖、运行时零依赖、运行时仅 fetch 本地世界文件、无密钥/外链；校验器与契约一致；无随机/时间驱动内容。
+- 未独立验证：真实鼠标转头、帧率、无 WebGPU 降级、控制台日志（原因见评审记录）。
+- 发现：P0 无；P1 = 锁文件 `resolved` 指向 npmmirror，公开前改官方源；P2 = GitHub Pages base、格式化、遗留本地服务。
+- Next suggested task: 制作人人工验收 →（通过后）修 P1 锁文件 → 建远程仓库与 Pages 部署 → 对外发布 demo。
